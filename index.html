@@ -48,7 +48,8 @@
    & .time small{font-size:.73em;letter-spacing:0}
    & .time button{background:none;box-shadow:none;color:var(--c);font-size:1.04em;border:none;padding:0}
    & .modes,& .pads{display:grid;grid-template-columns:repeat(4,1fr);gap:.4em}
-   & .modes{grid-template-columns:repeat(5,1fr);gap:.3em}
+   & .modes{grid-template-columns:repeat(6,1fr);gap:.25em}
+   & .modes button{font-size:.62em!important}
    & .modes button{padding-inline:.2em}
    & .modes button,& .tools button,& .band button{font-size:.69em;text-transform:uppercase;letter-spacing:.04em;font-weight:700;padding:.61em .5em}
    & .pads{grid-template-columns:repeat(8,1fr);margin-top:.57em;gap:.35em}
@@ -107,6 +108,12 @@
    & .cfx{display:flex;flex-wrap:wrap;justify-content:center;gap:.25em;padding-bottom:.5em;border-bottom:1px solid #ffffff16}
    & .cfx .label{width:100%;text-align:center}
    & .cfx button{font-size:.62em;padding:.45em .5em;text-transform:uppercase;letter-spacing:.03em}
+   & .game{display:flex;flex-wrap:wrap;align-items:center;gap:.5em .9em;margin:0 0 .8em;padding:.75em 1em;border-radius:.85em;background:linear-gradient(120deg,#2b2140,#1b2030);border:2px solid #090a0d}
+   & .game .gname{color:#c799ff;letter-spacing:.06em;text-transform:uppercase;font-size:.8em}
+   & .game .ginfo{font-size:.85em;color:#dfe3ea;min-width:12em}
+   & .game .gscore{font:700 1.2em var(--mono);color:#7affa9}
+   & .game button{font-size:.72em;text-transform:uppercase;letter-spacing:.04em}
+   & .gridrow button{font-size:.8em}
    & .keyrow{display:flex;align-items:center;gap:.35em;margin-top:.6em}
    & .keyrow button{padding:.35em .6em;font-size:.72em;box-shadow:none;background:#ffffff0d;border-color:#ffffff22}
    & .keyrow .key{font:700 .95em var(--mono);min-width:7.5em;cursor:pointer;text-align:center;color:#edf1f6}
@@ -166,22 +173,23 @@
    @media(max-width:720px){& .console{display:flex;flex-direction:column} & .mix{order:3} & .panel{padding:.9em} & .strips{display:flex;gap:0} & .band{display:flex} & .bar{height:7em} & .bar .rail{height:100%;width:2.6em;background:repeating-linear-gradient(#888 0 1px,transparent 1px 10%)} & .fader{writing-mode:vertical-lr;direction:rtl;width:.45em;height:100%} & .bar .vu{height:100%} & header small,& .meter,& .tools .label{display:none} & .jog{max-width:22em} & .time .remain{display:none} & .transport button{width:3.6em;height:3.6em} & .wheelrow{gap:.2em} & .pads{gap:.17em} & .tools{gap:.17em}}
   }
   </style>
-  <header><strong>Backspin</strong><small>4-channel mixer</small><span class="grow"></span><button class="qz" data-key="'">Quantize</button><button class="midi" title="Connect a MIDI controller. Click, then click a control and move the matching control on your hardware. Shift-click clears mappings.">MIDI</button><button class="keysbtn" data-key="`">⌨ Keys</button><button class="start" data-key="Space">▶ Play both</button><button class="rec">Record</button><small>Master</small><input class="master" type="range" aria-label="Master volume" value="65"><div class="meter"><i></i></div><button class="offline">Save offline</button></header>
+  <header><strong>Backspin</strong><small>4-channel mixer</small><span class="grow"></span><button class="gamebtn">🎮 Challenges</button><button class="qz" data-key="'">Quantize</button><button class="midi" title="Connect a MIDI controller. Click, then click a control and move the matching control on your hardware. Shift-click clears mappings.">MIDI</button><button class="keysbtn" data-key="`">⌨ Keys</button><button class="start" data-key="Space">▶ Play both</button><button class="rec">Record</button><small>Master</small><input class="master" type="range" aria-label="Master volume" value="65"><div class="meter"><i></i></div><button class="offline">Save offline</button></header>
+  <div class="game" hidden><b class="gname">Challenges</b><span class="ginfo grow">Pick a challenge.</span><b class="gscore"></b><button data-game="match">Beatmatch race</button><button data-game="drop">Drop on the 1</button><button data-game="blend">Clean blend</button></div>
   <canvas class="scope" aria-label="Scrolling waveforms"></canvas>
   <section class="fxunit"><b class="label" style="color:#ffcf6d">Beat FX</b><div class="grp fxtypes"><button data-fx="0" data-key=6>Echo</button><button data-fx="1">Delay</button><button data-fx="2">Reverb</button><button data-fx="3">Flanger</button><button data-fx="4">Trans</button><button data-fx="5">Filter</button><button data-fx="6">Ping pong</button><button data-fx="7">Brake</button></div><div class="grp"><button class="bdown" data-key="-">◀</button><b class="fxbeats">3/4</b><button class="bup" data-key="=">▶</button></div><div class="grp fxch"><span class="label">Ch</span><button data-fxch="1">1</button><button data-fxch="2">2</button><button data-fxch="3">3</button><button data-fxch="4">4</button><button data-fxch="0">M</button></div><label class="grp label">Depth <input class="fxdepth" type="range" value="50" aria-label="Beat FX depth"></label><span class="grow"></span><button class="fxon" data-key="5">FX on</button></section>
   <div class="console"><section class="panel left"></section><section class="mix"><b class="cap label">Mixer</b><div class="cfx"><span class="label">Color FX</span><button data-cfx="0" class=on>Filter</button><button data-cfx="1">Space</button><button data-cfx="2">Dub echo</button><button data-cfx="3">Noise</button><button data-cfx="4">Crush</button></div><div class="strips"></div><div class="blend"><div class="row label" style="justify-content:space-between"><b style="color:#5adeff">1 + 3</b>Crossfader<b style="color:#ff9958">2 + 4</b></div><div class="xf"><input aria-label="Crossfader" class="fade" type="range" min="-100" max="100" value="0"></div><div class="row label" style="justify-content:space-between;margin-top:.3em"><span>Beatmatch</span><span class="lockmsg">Play both decks</span></div><div class="phase" title="Beat phase of right deck vs left. Centre and green means locked."><i></i></div><div class="row lockrow"><span>Δ <b class="dbpm">—</b></span><span>Lock <b class="streak">0.0s</b></span><span>Best <b class="best">0.0s</b></span></div></div></section><section class="panel right"></section></div>
-  <section class="crate"><div class="row"><b class="label" style="color:#edf1f6">Crate</b><span class="count label"></span><span class="grow"></span><input type="search" placeholder="Search tracks" aria-label="Search crate"><button class="addfiles">＋ Add tracks</button><button class="addfolder">＋ Add folder</button><input class="pickfiles" type="file" multiple accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg,.aif,.aiff" hidden><input class="pickfolder" type="file" webkitdirectory multiple hidden></div>
+  <section class="crate"><div class="row"><b class="label" style="color:#edf1f6">Crate</b><span class="count label"></span><span class="grow"></span><input type="search" placeholder="Search tracks" aria-label="Search crate"><button class="addfiles">＋ Add tracks</button><button class="linkfolder" title="Chrome remembers this folder, so your crate comes back after a reload. Shift-click to forget it.">★ Link music folder</button><button class="addfolder">＋ Add folder</button><input class="pickfiles" type="file" multiple accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg,.aif,.aiff" hidden><input class="pickfolder" type="file" webkitdirectory multiple hidden></div>
   <div class="tracks"><table><thead><tr><th data-sort="name">Track</th><th data-sort="bpm">BPM</th><th data-sort="key">Key</th><th data-sort="dur">Time</th><th>Load</th></tr></thead><tbody></tbody></table><div class="empty">Drop music here or add a folder. Your purchased downloads (Beatport, Bandcamp, anything DRM-free) work. <kbd>↑</kbd><kbd>↓</kbd> browse · <kbd>B</kbd> load left · <kbd>N</kbd> load right</div></div></section>
   <footer><span class="status" role="status">Play both demos, or add your music to the crate below. Press ` for the keyboard map.</span><span><kbd>A</kbd>/<kbd>L</kbd> play · <kbd>Z</kbd><kbd>X</kbd> / <kbd>M</kbd><kbd>,</kbd> nudge · <kbd>←</kbd><kbd>→</kbd> fade · <kbd>`</kbd> all keys</span></footer>
   <div class="keymap" hidden><div>
-   <section class="left"><h3>Left deck</h3><dl><dt>A</dt><dd>Play / pause</dd><dt>S</dt><dd>Cue: hold to preview, tap while playing to return (Shift: start)</dd><dt>D</dt><dd>Sync to right (Shift: key sync)</dd><dt>F</dt><dd>Loop on / off (Shift: key lock)</dd><dt>T</dt><dd>Next pad mode (5th: Sampler)</dd><dt>1 2 3 4</dt><dd>Pads 1–4</dd><dt>Q W E R</dt><dd>Pads 5–8 (Shift: clear cue)</dd><dt>Z / X</dt><dd>Hold to nudge slower / faster (Shift: harder)</dd><dt>C / V</dt><dd>Tempo − / + (Shift: bigger)</dd><dt>G</dt><dd>Echo</dd><dt>[</dt><dd>Swap deck 1 ↔ 3</dd><dt>B</dt><dd>Load crate track</dd></dl></section>
-   <section class="right"><h3>Right deck</h3><dl><dt>L</dt><dd>Play / pause</dd><dt>K</dt><dd>Cue: hold to preview, tap while playing to return (Shift: start)</dd><dt>J</dt><dd>Sync to left (Shift: key sync)</dd><dt>H</dt><dd>Loop on / off (Shift: key lock)</dd><dt>Y</dt><dd>Next pad mode (5th: Sampler)</dd><dt>7 8 9 0</dt><dd>Pads 1–4</dd><dt>U I O P</dt><dd>Pads 5–8 (Shift: clear cue)</dd><dt>M / ,</dt><dd>Hold to nudge slower / faster (Shift: harder)</dd><dt>. / /</dt><dd>Tempo − / + (Shift: bigger)</dd><dt>;</dt><dd>Echo</dd><dt>]</dt><dd>Swap deck 2 ↔ 4</dd><dt>N</dt><dd>Load crate track</dd></dl></section>
+   <section class="left"><h3>Left deck</h3><dl><dt>A</dt><dd>Play / pause</dd><dt>S</dt><dd>Cue: hold to preview, tap while playing to return (Shift: start)</dd><dt>D</dt><dd>Sync to right (Shift: key sync)</dd><dt>F</dt><dd>Loop on / off (Shift: key lock)</dd><dt>T</dt><dd>Next pad mode (Sampler, Stems)</dd><dt>1 2 3 4</dt><dd>Pads 1–4</dd><dt>Q W E R</dt><dd>Pads 5–8 (Shift: clear cue)</dd><dt>Z / X</dt><dd>Hold to nudge slower / faster (Shift: harder)</dd><dt>C / V</dt><dd>Tempo − / + (Shift: bigger)</dd><dt>G</dt><dd>Echo</dd><dt>[</dt><dd>Swap deck 1 ↔ 3</dd><dt>B</dt><dd>Load crate track</dd></dl></section>
+   <section class="right"><h3>Right deck</h3><dl><dt>L</dt><dd>Play / pause</dd><dt>K</dt><dd>Cue: hold to preview, tap while playing to return (Shift: start)</dd><dt>J</dt><dd>Sync to left (Shift: key sync)</dd><dt>H</dt><dd>Loop on / off (Shift: key lock)</dd><dt>Y</dt><dd>Next pad mode (Sampler, Stems)</dd><dt>7 8 9 0</dt><dd>Pads 1–4</dd><dt>U I O P</dt><dd>Pads 5–8 (Shift: clear cue)</dd><dt>M / ,</dt><dd>Hold to nudge slower / faster (Shift: harder)</dd><dt>. / /</dt><dd>Tempo − / + (Shift: bigger)</dd><dt>;</dt><dd>Echo</dd><dt>]</dt><dd>Swap deck 2 ↔ 4</dd><dt>N</dt><dd>Load crate track</dd></dl></section>
    <section><h3>Mixer</h3><dl><dt>← →</dt><dd>Crossfader (Shift: jump)</dd><dt>\</dt><dd>Centre crossfader</dd><dt>Space</dt><dd>Play both together</dd><dt>Esc</dt><dd>Stop everything</dd><dt>↑ ↓</dt><dd>Browse crate</dd><dt>`</dt><dd>This map</dd><dt>Shift+`</dt><dd>Hide key badges</dd><dt>5</dt><dd>Beat FX on / off (Shift: next Color FX)</dd><dt>6</dt><dd>Next effect (Shift: next channel)</dd><dt>- / =</dt><dd>FX beats (Shift: zoom waveforms)</dd><dt>'</dt><dd>Quantize</dd></dl></section>
    <p>Sampler pads: 1–4 are drum loops that lock to the deck's beat (tap to start or stop, layer them over a track). 5–8 capture the current loop length from the track. Shift+pad clears.</p>
    <p>The game: get both decks to the same BPM, then hold the nudge keys until the beatmatch marker sits in the green centre. Keep it locked to build your streak.</p>
   </div></div>
   <details><summary>Playing a set</summary><p>Open the saved HTML file in desktop Chrome to mix offline. Load local MP3 or WAV tracks. Switch decks with 1/3 and 2/4 on the console. Switching keeps audio playing. Press Escape to pause all four. Record captures the stereo master. Click Stop to download your take before closing.</p><p>Click the waveform to seek or drag the jog wheel sideways for finer positioning. Cue marks a paused position and returns to it during playback. Shift-click Cue to rewind. Tap an empty hot cue to set it, a lit one to play it, or Shift-click to delete it. Hold a Roll pad to repeat and release to resume the underlying timeline.</p><p>Drag knobs vertically and double-click to reset. Sync matches the opposite deck once, including beat phase if both play. Edit BPM for an imprecise estimate or Shift-click BPM to mark the current beat. Tempo also changes pitch. The filter cuts highs to the left and lows to the right. Echo adds a half-beat delay. The channel meters are pre-fader.</p><p>Files stay on this device. Reloading clears your session. Save offline downloads a fresh copy of the mixer without your imported music.</p></details>
-  <dialog><form><p>Original track tempo in BPM</p><div class="row"><input type="number" min="30" max="300" step=".01" required aria-label="Original BPM"><button type="button">Cancel</button><button type="submit">Apply</button></div></form></dialog>
+  <dialog><form><p>Original track tempo in BPM</p><div class="row"><input type="number" min="30" max="300" step=".01" required aria-label="Original BPM"><button type="button">Cancel</button><button type="submit">Apply</button></div><p class="label" style="margin:1.1em 0 .5em">Beat grid</p><div class="row gridrow"><button type="button" data-grid="half">½ BPM</button><button type="button" data-grid="double">×2 BPM</button><button type="button" data-grid="tap">Tap tempo</button></div><div class="row gridrow" style="margin-top:.45em"><button type="button" data-grid="-">◀ Grid 10 ms</button><button type="button" data-grid="+">Grid 10 ms ▶</button><button type="button" data-grid="one">Beat 1 = playhead</button></div><p class="label gridmsg" style="margin:.8em 0 0;text-transform:none;letter-spacing:0"></p></form></dialog>
 </div>
 <script>
 (function(){
@@ -381,7 +389,7 @@ function createEngine(ctx){
    this.serial=0;this.load(null,'',120,0,false)
   }
   load(buf,name,bpm,offset,repeat){
-   this.stop();this.buf=buf;this.name=name;this.bpm=bpm||120;this.offset=offset||0;this.demo=repeat;this.guess=!repeat;
+   this.stop();this.stems=null;this.stemOn=[1,1,1,1];this.splitting=false;this.buf=buf;this.name=name;this.bpm=bpm||120;this.offset=offset||0;this.demo=repeat;this.guess=!repeat;
    this.speed=1;this.dur=buf?.duration||0;this.cue=this.t=this.mode=0;this.loop=this.slip=null;this.len=4;this.fx=false;this.delay();
    this.pads=Array(8).fill(null);if(repeat)for(let i=0;i<4;i++)this.pads[i]=16*i*this.beat;
    this.wave=new Float32Array(900);
@@ -404,9 +412,11 @@ function createEngine(ctx){
    let when=ctx.currentTime+.005;
    if(this.node){const b=(this.pos()-this.offset)/this.beat,next=Math.ceil(b-.03);when+=Math.max(0,(next-b)*this.beat/this.speed)}
    e.gain.setValueAtTime(0,when);e.gain.linearRampToValueAtTime(1,when+.004);src.start(when);
-   this.voices[k]={src,e,sm}
+   this.voices[k]={src,e,sm};
+   if(this.stems&&k<4&&this.stemOn[0]){this.setStem(0,false);this.swapped=true}
   }
-  stopVoice(k){const v=this.voices[k];if(!v)return;this.voices[k]=null;v.e.gain.cancelScheduledValues(ctx.currentTime);v.e.gain.setTargetAtTime(0,ctx.currentTime,.01);v.src.stop(ctx.currentTime+.08)}
+  stopVoice(k){const v=this.voices[k];if(!v)return;this.voices[k]=null;v.e.gain.cancelScheduledValues(ctx.currentTime);v.e.gain.setTargetAtTime(0,ctx.currentTime,.01);v.src.stop(ctx.currentTime+.08);
+   if(this.swapped&&!this.voices.slice(0,4).some(Boolean)){this.swapped=false;this.setStem(0,true)}}
   attach(){
    if(this.ps)return;
    this.ps=new AudioWorkletNode(ctx,'bs-pitch',{numberOfInputs:1,numberOfOutputs:1,outputChannelCount:[2]});
@@ -434,6 +444,7 @@ function createEngine(ctx){
   pos(){return this.node?this.bound(this.t+Math.max(0,ctx.currentTime-this.start)*this.speed):this.t}
   stop(){
    if(!this.node)return;
+   const ex=this.extra||[];this.extra=null;this.stemG=null;ex.forEach(x=>{x.onended=()=>x.disconnect();try{x.stop(ctx.currentTime+.012)}catch{}});
    let n=this.node,e=this.env;this.node=null;
    n.onended=()=>{n.disconnect();e.disconnect()};
    e.gain.cancelScheduledValues(ctx.currentTime);e.gain.setTargetAtTime(0,ctx.currentTime,.0018);
@@ -443,14 +454,16 @@ function createEngine(ctx){
    if(!this.buf)return;
    this.stop();if(t>=this.dur)t=0;
    this.t=Math.max(0,t);this.start=at;
-   const n=this.node=ctx.createBufferSource(),e=this.env=gain(0);
-   n.buffer=this.buf;n.playbackRate.value=this.speed;
-   if(this.loop){n.loop=true;n.loopStart=this.loop.begin;n.loopEnd=this.loop.end}
-   else n.loop=this.demo;
-   n.connect(e).connect(this.inp);e.gain.setValueAtTime(0,at);e.gain.linearRampToValueAtTime(1,at+.003);
+   const e=this.env=gain(0),bufs=this.stems||[this.buf];
+   const srcs=bufs.map((b,k)=>{const x=ctx.createBufferSource();x.buffer=b;x.playbackRate.value=this.speed;
+     if(this.loop){x.loop=true;x.loopStart=this.loop.begin;x.loopEnd=this.loop.end}else x.loop=this.demo;
+     if(this.stems){x.sg=gain(this.stemOn[k]?1:0);x.connect(x.sg).connect(e)}else x.connect(e);return x});
+   const n=this.node=srcs[0];this.extra=srcs.slice(1);this.stemG=this.stems?srcs.map(x=>x.sg):null;
+   e.connect(this.inp);e.gain.setValueAtTime(0,at);e.gain.linearRampToValueAtTime(1,at+.003);
    n.onended=()=>{n.disconnect();e.disconnect();if(n===this.node){this.node=null;this.t=0;this.loop=this.slip=null;this.change?.()}};
-   n.start(at,this.t)
+   srcs.forEach(x=>x.start(at,this.t))
   }
+  setStem(k,on){this.stemOn[k]=on;if(this.stemG)this.stemG[k].gain.setTargetAtTime(on?1:0,ctx.currentTime,.01)}
   pause(){if(this.slip)this.release();this.t=this.pos();this.stop()}
   seek(t,on=!!this.node){
    this.loop=this.slip=null;this.t=clamp(t,0,Math.max(0,this.dur-.001));
@@ -459,7 +472,7 @@ function createEngine(ctx){
   rate(v){
    if(this.slip)this.release();
    this.t=this.pos();this.start=ctx.currentTime;this.speed=clamp(v,.5,1.5);
-   if(this.node)this.node.playbackRate.setValueAtTime(this.speed,ctx.currentTime);this.delay();
+   if(this.node)[this.node,...(this.extra||[])].forEach(x=>x.playbackRate.setValueAtTime(this.speed,ctx.currentTime));this.delay();
    this.voices.forEach(v=>v&&v.src.playbackRate.setValueAtTime(this.actual/v.sm.bpm,ctx.currentTime));this.tune()
   }
   sync(b){
@@ -523,27 +536,39 @@ function app(){
  let quant=false;
  const snap=(d,t)=>d.offset+Math.round((t-d.offset)/d.beat)*d.beat,Q=(d,t)=>quant?Math.max(0,snap(d,t)):t;
  function jumpQ(d,t){if(!quant||!d.node)return t;let x=t+d.pos()-snap(d,d.pos());return x<0?x+d.beat:x}
- const modes=['Hot cue','Beat jump','Beat loop','Roll','Sampler'],jumps=[-8,-4,-2,-1,1,2,4,8],sizes=[.25,.5,1,2,4,8,16,32],rolls=[.125,.25,.5,1,2,4,8,16],colors=['#60eab8','#ffb05e','#5ad0ff','#c799ff','#f87b91','#ffd65e','#79f9fc','#ff95d1'];
+ const modes=['Hot cue','Beat jump','Beat loop','Roll','Sampler','Stems'],jumps=[-8,-4,-2,-1,1,2,4,8],sizes=[.25,.5,1,2,4,8,16,32],rolls=[.125,.25,.5,1,2,4,8,16],colors=['#60eab8','#ffb05e','#5ad0ff','#c799ff','#f87b91','#ffd65e','#79f9fc','#ff95d1'];
  let editing;
  const dlg=$('dialog'),original=$('dialog input');
  $('dialog button').onclick=()=>dlg.close();
+ let taps=[];const gridmsg=$('.gridmsg');
+ root.querySelectorAll('[data-grid]').forEach(b=>b.onclick=()=>{
+   const d=editing,g=b.dataset.grid;if(!d)return;
+   if(g==='half')original.value=Math.round(original.value*50)/100;
+   if(g==='double')original.value=Math.round(original.value*200)/100;
+   if(g==='tap'){const now=performance.now();if(taps.length&&now-taps[taps.length-1]>2000)taps=[];taps.push(now);
+     if(taps.length>=4){const iv=(taps[taps.length-1]-taps[0])/(taps.length-1)/1000;original.value=(60/iv/d.speed).toFixed(2);gridmsg.textContent='Tapped '+taps.length+' beats. Apply to keep it.'}else gridmsg.textContent='Keep tapping in time… ('+taps.length+')'}
+   if(g==='-'||g==='+'){d.offset=Math.max(0,d.offset+(g==='+'?.01:-.01));gridmsg.textContent='Grid moved '+(g==='+'?'later':'earlier')+'. Offset '+(d.offset*1000).toFixed(0)+' ms.';render()}
+   if(g==='one'){d.offset=d.pos();gridmsg.textContent='Beat 1 set at '+fmt(d.offset)+'.';render()}
+ });
  $('form').onsubmit=e=>{e.preventDefault();editing.bpm=+original.value;editing.guess=false;if(editing.track)editing.track.bpm=editing.bpm;crate();editing.delay();if(editing.loop)editing.setLoop(editing.len,editing.loop.begin);dlg.close();render()};
  async function load(a,file,info){
    if(!file)return;wake();const id=++a.serial;msg('Reading '+file.name+'…');
-   if(!info)info=addTracks([file])[0];
+   if(!info)info=addTracks([file],true)[0];
+   await info.cached;
    try{
      const buf=await ctx.decodeAudioData(await file.arrayBuffer());
      if(id!==a.serial)return;if(buf.duration<.05)throw new Error();
      if(!info.done){Object.assign(info,detect(buf.getChannelData(0),buf.sampleRate),{dur:buf.duration,key:keyOf(buf.getChannelData(0),buf.sampleRate),done:true})}
      const {bpm,offset}=info;
-     a.load(buf,info.name,bpm,offset,false);a.track=info;a.key=info.key??-1;a.shift=0;a.tune();render();crate();
+     a.load(buf,info.name,bpm,offset,false);a.track=info;a.key=info.key??-1;a.shift=0;a.tune();
+     if(info.pads)a.pads=info.pads.map(v=>v==null?null:v);if(info.cue!=null)a.cue=info.cue;if(info.guess===false)a.guess=false;if(info.cue)a.t=info.cue;render();crate();
      msg('Deck '+a.id+' ready. '+(bpm?'Estimated '+bpm+' BPM.':'No clear pulse. Set the BPM manually.')+' Click BPM to edit.')
    }catch{if(id===a.serial)msg('Could not decode that file. Try an unprotected MP3 or WAV.')}
  }
  function panel(i){
   const box=$(i?'.panel.right':'.panel.left'),s=q=>box.querySelector(q),a=()=>get(i),side=i?'Right':'Left';
   box.innerHTML=`<div class="screen"><div class="row"><div class="num"></div><div class="grow"><div class="name"></div><div class="meta"></div></div><button class="load">＋ Load</button><input type="file" accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg,.aif" hidden></div>
-    <canvas aria-label="${side} waveform"></canvas><div class="time"><b class="elapsed"></b><small class="remain"></small><div class="grow"></div><small class="pitch"></small><button class="bpm"></button></div><div class="keyrow"><button class="mt" title="Key lock (master tempo): tempo changes keep the pitch. Shift+loop key.">Key lock</button><button class="kdn" aria-label="${side} key down">♭</button><b class="key">—</b><button class="kup" aria-label="${side} key up">♯</button><span class="grow"></span><button class="ksync" title="Shift the key to match the other deck. Shift+sync key.">Key sync</button></div></div>
+    <canvas aria-label="${side} waveform"></canvas><div class="time"><b class="elapsed"></b><small class="remain"></small><div class="grow"></div><small class="pitch"></small><button class="bpm"></button></div><div class="keyrow"><button class="mt" title="Key lock (master tempo): tempo changes keep the pitch. Shift+loop key.">Key lock</button><button class="kdn" aria-label="${side} key down">♭</button><b class="key">—</b><button class="kup" aria-label="${side} key up">♯</button><button class="stembtn" title="Split this track into drums, bass, melody and vocals">Stems</button><span class="grow"></span><button class="ksync" title="Shift the key to match the other deck. Shift+sync key.">Key sync</button></div></div>
     <div><div class="modes">${modes.map(n=>`<button>${n}</button>`).join('')}</div><div class="pads">${[...(i?'7890UIOP':'1234QWER')].map(k=>`<button data-key="${k}"></button>`).join('')}</div></div>
     <div class="tools"><span class="label">Deck</span>${[1+i,3+i].map(n=>`<button data-ch="${n}">${n}</button>`).join('')}<span class="grow"></span><button class="half">½</button><button class="repeat" data-key="${i?'H':'F'}"></button><button class="twice">×2</button><span class="grow"></span><button class="sync" data-key="${i?'J':'D'}">Sync</button></div>
     <div class="wheelrow"><div class="transport"><button class="cue" data-key="${i?'K':'S'}">CUE</button><button class="play" data-key="${i?'L':'A'}" aria-label="${side} play or pause">▶ Ⅱ</button></div>
@@ -557,7 +582,7 @@ function app(){
   box.ondragover=e=>{e.preventDefault();box.classList.add('over')};
   box.ondragleave=e=>{if(!box.contains(e.relatedTarget))box.classList.remove('over')};
   box.ondrop=e=>{e.preventDefault();box.classList.remove('over');load(a(),e.dataTransfer.files[0])};
-  s('.play').onclick=go(d=>{if(p.preview){p.keep=true;msg('Deck '+d.id+' playing on from cue.');return}d.node?d.pause():d.play()});
+  s('.play').onclick=go(d=>{if(p.preview){p.keep=true;msg('Deck '+d.id+' playing on from cue.');return}if(!d.node&&G.mode==='drop'&&i===1)gameDrop();d.node?d.pause():d.play()});
   // CDJ cue: playing -> back to cue and stop. Paused -> set cue here, hold to preview, release to snap back. Play while holding keeps playing.
   p.cueDown=shift=>{
     const d=a();wake();if(!d.buf){input.click();return}
@@ -572,13 +597,15 @@ function app(){
   p.cueUp=()=>{if(!p.preview)return;p.preview=false;if(p.keep){p.keep=false;render();return}a().seek(a().cue,false);render()};
   {const c=s('.cue');c.onpointerdown=e=>{if(e.button)return;c.setPointerCapture(e.pointerId);p.cueDown(e.shiftKey)};c.onpointerup=c.onlostpointercapture=c.onpointercancel=()=>p.cueUp();c._down=()=>p.cueDown(false);c._up=p.cueUp;c.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();p.cueDown(e.shiftKey)}};c.onkeyup=e=>{if(e.key==='Enter'||e.key===' ')p.cueUp()}}
   s('.sync').onclick=go((d,e)=>{
+    if(G.mode)G.cheat=true;
     if(e.shiftKey)return keySync(d,get(1-i));
     const b=get(1-i);if(!b.buf)return msg('Load a track on the opposite side first.');
     msg(d.sync(b)?'Matched deck '+b.id+' at '+b.actual.toFixed(2)+' BPM.'+(b.node&&d.node?' Beats aligned.':' Sync while playing to align the beats.'):'Check both BPM values. Speed change exceeds 50%.')
   });
-  s('.bpm').onclick=go((d,e)=>{if(e.shiftKey){d.offset=d.pos();msg('Beat grid anchored to current position.')}else{editing=d;original.value=d.bpm;dlg.showModal();original.select()}});
+  s('.bpm').onclick=go((d,e)=>{if(e.shiftKey){d.offset=d.pos();msg('Beat grid anchored to current position.')}else{editing=d;original.value=d.bpm;taps=[];gridmsg.textContent='Tip: pause on a kick drum, then use "Beat 1 = playhead".';dlg.showModal();original.select()}});
   s('.repeat').onclick=go((d,e)=>{if(e.shiftKey)keyLock(d);else d.toggle()});
   s('.mt').onclick=go(d=>keyLock(d));
+  s('.stembtn').onclick=go(d=>{d.mode=5;if(!d.stems)splitStems(d)});
   s('.kdn').onclick=go(d=>{if(!d.ps)return noLock();d.shift=Math.max(-12,d.shift-1);d.tune()});
   s('.kup').onclick=go(d=>{if(!d.ps)return noLock();d.shift=Math.min(12,d.shift+1);d.tune()});
   s('.key').ondblclick=go(d=>{d.shift=0;d.tune()});
@@ -597,6 +624,11 @@ function app(){
       else if(d.pads[k]===null)d.pads[k]=Q(d,d.pos());
       else d.seek(jumpQ(d,d.pads[k]),true)
      }else if(d.mode===1)d.seek(d.pos()+jumps[k]*d.beat);
+     else if(d.mode===5){
+      if(!d.stems){splitStems(d);return}
+      if(k<4)d.setStem(k,!d.stemOn[k]);
+      else{const sets=[[0,0,0,1],[1,1,1,0],[0,1,1,1],[1,1,1,1]][k-4];sets.forEach((v,j)=>d.setStem(j,!!v))}
+     }
      else if(d.mode===4){
       if(e.shiftKey){d.stopVoice(k);d.samples[k]=null;msg('Slot '+(k+1)+' cleared.')}
       else if(d.samples[k])d.trigger(k);
@@ -669,6 +701,59 @@ function app(){
   })
  }
  
+ const ORT='https://cdn.jsdelivr.net/npm/onnxruntime-web@1.31.1/dist/',DEMUCS='https://cdn.jsdelivr.net/npm/demucs-web@1.0.2/src/index.js';
+ const stemWorkerCode=`import * as ort from '${ORT}ort.webgpu.min.mjs';
+import {DemucsProcessor,CONSTANTS} from '${DEMUCS}';
+ort.env.wasm.wasmPaths='${ORT}';
+let proc;
+async function model(id){
+  const url=CONSTANTS.DEFAULT_MODEL_URL;let cache=null;
+  try{cache=await caches.open('backspin-models');const hit=await cache.match(url);if(hit){postMessage({id,type:'status',text:'Loading cached stem model…'});return await hit.arrayBuffer()}}catch(e){}
+  const res=await fetch(url);if(!res.ok)throw new Error('Model download failed ('+res.status+')');
+  const total=+res.headers.get('Content-Length')||180534758,reader=res.body.getReader(),parts=[];let got=0,last=0;
+  for(;;){const {done,value}=await reader.read();if(done)break;parts.push(value);got+=value.length;const pct=Math.floor(got/total*100);if(pct!==last){last=pct;postMessage({id,type:'status',text:'Downloading stem model (one time, 180 MB): '+pct+'%'})}}
+  const blob=new Blob(parts);try{if(cache)await cache.put(url,new Response(blob))}catch(e){}
+  return await blob.arrayBuffer()
+}
+onmessage=async e=>{
+  const {id,L,R}=e.data;
+  try{
+    if(!proc){proc=new DemucsProcessor({ort,onProgress:p=>postMessage({id,type:'progress',value:typeof p==='number'?p:p.progress})});await proc.loadModel(await model(id));postMessage({id,type:'status',text:'Separating…'})}
+    const out=await proc.separate(L,R),list=[];
+    for(const k of ['drums','bass','other','vocals'])list.push(out[k].left.buffer,out[k].right.buffer);
+    postMessage({id,type:'done',out},list)
+  }catch(err){postMessage({id,type:'error',text:String(err&&err.message||err)})}
+};`;
+ let stemWorker=null,stemJob=0;const stemJobs={};
+ function getStemWorker(){
+   if(stemWorker)return stemWorker;
+   stemWorker=new Worker(URL.createObjectURL(new Blob([stemWorkerCode],{type:'text/javascript'})),{type:'module'});
+   stemWorker.onmessage=e=>stemJobs[e.data.id]?.(e.data);
+   stemWorker.onerror=e=>{msg('Stem engine failed to start ('+(e.message||'module load error')+'). Use the hosted page in desktop Chrome.');Object.values(stemJobs).forEach(f=>f({type:'error',text:'worker failed'}))};
+   return stemWorker
+ }
+ async function splitStems(d){
+   if(d.stems||d.splitting||!d.buf)return;
+   if(!window.isSecureContext)return msg('Stems need a secure page: use the hosted link or open the file directly in Chrome.');
+   d.splitting=true;d.splitPct=0;render();
+   msg('Deck '+d.id+': preparing stems'+(navigator.gpu?' on your GPU…':'. No WebGPU here, so this runs on the CPU and takes a few minutes…'));
+   const buf=d.buf,sr=44100,len=Math.ceil(buf.duration*sr),off=new OfflineAudioContext(2,len,sr),src=off.createBufferSource();
+   src.buffer=buf;src.connect(off.destination);src.start();
+   const rb=await off.startRendering(),L=rb.getChannelData(0).slice(),R=rb.getChannelData(1).slice(),id=++stemJob,t0=performance.now();
+   stemJobs[id]=m=>{
+     if(m.type==='status')msg('Deck '+d.id+': '+m.text);
+     if(m.type==='progress'){d.splitPct=Math.round(m.value*100);render()}
+     if(m.type==='error'){delete stemJobs[id];d.splitting=false;render();msg('Stems failed: '+m.text)}
+     if(m.type==='done'){
+       delete stemJobs[id];d.splitting=false;
+       if(d.buf!==buf)return render();
+       d.stems=['drums','bass','other','vocals'].map(k=>{const b=ctx.createBuffer(2,m.out[k].left.length,sr);b.copyToChannel(m.out[k].left,0);b.copyToChannel(m.out[k].right,1);return b});
+       d.stemOn=[1,1,1,1];if(d.node)d.play(d.pos());
+       render();msg('Deck '+d.id+' stems ready in '+Math.round((performance.now()-t0)/1000)+' s. Pads 1–4 toggle drums, bass, melody, vocals. 5 acapella, 6 instrumental, 7 no drums, 8 all. Drum loops now swap out the track\'s own drums.')
+     }
+   };
+   getStemWorker().postMessage({id,L,R},[L.buffer,R.buffer])
+ }
  const KEYS=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
  const tonic=(k,o)=>((k%12+Math.round(o))%12+12)%12,relMaj=(k,o)=>(tonic(k,o)+(k>=12?3:0))%12;
  let camelotFirst=true;try{camelotFirst=localStorage.getItem('backspin-keys')!=='musical'}catch{}
@@ -696,6 +781,7 @@ function app(){
   ks.textContent=d.key<0?'—':keyLabel(d.key,d.semis)+'  '+keyOther(d.key,d.semis)+(d.shift?' ('+(d.shift>0?'+':'')+d.shift+')':'');
   ks.style.color=ok===null?'':ok?'#84efae':'#ff9a8f';ks.title=ok===null?'':ok?'Harmonically compatible with the other deck':'Key clash with the other deck. Try key sync.';
   p.s('.mt').classList.toggle('on',d.keylock);
+  {const b=p.s('.stembtn');b.textContent=d.splitting?'Splitting '+(d.splitPct||0)+'%':d.stems?'Stems ✓':'Stems';b.classList.toggle('on',!!d.stems)}
   const v=(d.speed-1)*100,limit=Math.abs(v)>16.001?50:16;
   p.tempo.min=-limit;p.tempo.max=limit;p.tempo.value=v;
   p.s('.pitch').textContent=(v>=0?'+':'')+v.toFixed(2)+'%';
@@ -730,6 +816,7 @@ function app(){
  }
  const together=$('.start');
  function render(){
+  persist(get(0));persist(get(1));
   for(const p of panels){
     const s=p.s,d=get(p.i);
     s('.num').textContent=s('.face').textContent=d.id;s('.name').textContent=d.name||'Load a track';
@@ -737,6 +824,10 @@ function app(){
     s('.play').classList.toggle('on',!!d.node);s('.repeat').textContent=frac(d.len)+' beat'+(d.len===1?'':'s');s('.repeat').classList.toggle('on',!!d.loop&&!d.slip);
     p.modes.forEach((el,k)=>el.classList.toggle('on',d.mode===k));
     p.pads.forEach((el,k)=>{
+      if(d.mode===5){const lab=['DRUM','BASS','MEL','VOX','ACAP','INST','−DRUM','ALL'];
+        el.textContent=d.stems?lab[k]:d.splitting?(k===0?(d.splitPct||0)+'%':'…'):(k===0?'SPLIT':'—');
+        el.style.setProperty('--pad',['#ffb05e','#5ad0ff','#84efae','#ff95d1','#ff95d1','#84efae','#5ad0ff','#ffffff'][k]);
+        el.classList.toggle('lit',!!d.stems&&(k<4?d.stemOn[k]:[[0,0,0,1],[1,1,1,0],[0,1,1,1],[1,1,1,1]][k-4].every((v,j)=>!!v===d.stemOn[j])));el.classList.toggle('play',!!d.splitting&&k===0);return}
       if(d.mode===4){el.textContent=d.samples[k]?d.samples[k].name:'+';el.style.setProperty('--pad',k<4?'#ff7ad9':'#7ad9ff');el.classList.toggle('lit',!!d.samples[k]);el.classList.toggle('play',!!d.voices[k]);return}
       el.classList.remove('play');
       el.textContent=d.mode===0?'ABCDEFGH'[k]:d.mode===1?(k>=4?'+':'')+jumps[k]:frac((d.mode===2?sizes:rolls)[k]);
@@ -783,6 +874,16 @@ function app(){
    }catch{if(sink)limit.disconnect(sink);msg('Recording unavailable. Try opening the saved mixer in Chrome.')}
  };
  // ---- Crate: your own music, analysed in the background ----
+ // ---- Persistence: analysis, cues and grid survive reloads (IndexedDB) ----
+ const store=(()=>{let p;const open=()=>p||(p=new Promise((res,rej)=>{try{const r=indexedDB.open('backspin',1);r.onupgradeneeded=()=>{r.result.createObjectStore('tracks');r.result.createObjectStore('meta')};r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}}));
+  const op=(name,mode,fn)=>open().then(d=>new Promise((res,rej)=>{const t=d.transaction(name,mode),r=fn(t.objectStore(name));t.oncomplete=()=>res(r&&r.result);t.onerror=()=>rej(t.error)}));
+  return {get:(n,k)=>op(n,'readonly',x=>x.get(k)).catch(()=>undefined),put:(n,k,v)=>op(n,'readwrite',x=>x.put(v,k)).catch(()=>{}),del:(n,k)=>op(n,'readwrite',x=>x.delete(k)).catch(()=>{})}})();
+ const trackId=f=>f.name+'|'+f.size+'|'+f.lastModified;
+ function persist(d){
+   const t=d.track;if(!t||!t.id||d.demo)return;
+   const rec={bpm:d.bpm,offset:d.offset,key:t.key,dur:t.dur,pads:[...d.pads],cue:d.cue,guess:d.guess},j=JSON.stringify(rec);
+   if(j===t.saved)return;t.saved=j;Object.assign(t,rec);store.put('tracks',t.id,rec)
+ }
  const tracks=[],tbody=$('.tracks tbody'),search=$('.crate input[type=search]'),crateBox=$('.crate');
  let sel=-1,sortKey=null,sortDir=1,queue=Promise.resolve();
  const esc=t=>t.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'})[c]);
@@ -792,16 +893,19 @@ function app(){
    for(const f of files){
      if(!f||(!any&&!audioName.test(f.name)&&!/^audio\//.test(f.type)))continue;
      let t=tracks.find(x=>x.file.name===f.name&&x.file.size===f.size);
-     if(!t){t={file:f,name:f.name.replace(/\.[^.]+$/,''),bpm:0,offset:0,dur:0,done:false};tracks.push(t);queue=queue.then(()=>analyse(t))}
+     if(!t){t={file:f,id:trackId(f),name:f.name.replace(/\.[^.]+$/,''),bpm:0,offset:0,dur:0,done:false};tracks.push(t);
+       t.cached=store.get('tracks',t.id).then(c=>{if(c&&c.dur&&!t.done){Object.assign(t,c,{done:true});t.saved=JSON.stringify({bpm:c.bpm,offset:c.offset,key:c.key,dur:c.dur,pads:c.pads,cue:c.cue,guess:c.guess});crate()}});
+       queue=queue.then(()=>analyse(t))}
      out.push(t)
    }
    if(sel<0&&tracks.length)sel=0;
    crate();return out
  }
  async function analyse(t){
-   if(t.done)return;
+   await t.cached;if(t.done)return;
    try{const buf=await ctx.decodeAudioData(await t.file.arrayBuffer());if(!t.done)Object.assign(t,detect(buf.getChannelData(0),buf.sampleRate),{dur:buf.duration,key:keyOf(buf.getChannelData(0),buf.sampleRate),done:true})}
    catch{t.bad=t.done=true}
+   if(!t.bad)store.put('tracks',t.id,{bpm:t.bpm,offset:t.offset,key:t.key,dur:t.dur});
    crate()
  }
  function view(){
@@ -844,6 +948,22 @@ function app(){
    if(entry.isFile)out.push(await new Promise(r=>entry.file(r,()=>r(null))));
    else if(entry.isDirectory){const rd=entry.createReader();let batch;do{batch=await new Promise(r=>rd.readEntries(r,()=>r([])));for(const x of batch)await walk(x,out)}while(batch.length)}
  }
+ const linkBtn=$('.linkfolder');let folder=null;
+ if(!window.showDirectoryPicker)linkBtn.hidden=true;
+ async function scan(dir,out,depth){for await(const h of dir.values()){if(h.kind==='file'&&audioName.test(h.name)){try{out.push(await h.getFile())}catch{}}else if(h.kind==='directory'&&depth<8)await scan(h,out,depth+1)}}
+ async function useFolder(h){
+   try{if(await h.queryPermission({mode:'read'})!=='granted'&&await h.requestPermission({mode:'read'})!=='granted')return msg('Folder access was not granted.')}catch{return msg('Could not open that folder.')}
+   msg('Scanning '+h.name+'…');const files=[];await scan(h,files,0);
+   const n=addTracks(files).length;linkBtn.textContent='↻ '+h.name;
+   msg(n?'Loaded '+n+' tracks from '+h.name+'. Known tracks come back instantly with their BPM, key and cues.':'No audio files found in '+h.name+'.')
+ }
+ linkBtn.onclick=async e=>{
+   if(e.shiftKey){folder=null;store.del('meta','folder');linkBtn.textContent='★ Link music folder';return msg('Music folder forgotten.')}
+   if(folder)return useFolder(folder);
+   try{folder=await showDirectoryPicker({id:'backspin-music',mode:'read'})}catch{return}
+   store.put('meta','folder',folder);useFolder(folder)
+ };
+ store.get('meta','folder').then(h=>{if(h){folder=h;linkBtn.textContent='↻ Reconnect '+h.name;msg('Click "Reconnect '+h.name+'" in the crate to bring your music back.')}});
  crateBox.ondragover=e=>{e.preventDefault();crateBox.classList.add('over')};
  crateBox.ondragleave=e=>{if(!crateBox.contains(e.relatedTarget))crateBox.classList.remove('over')};
  crateBox.ondrop=async e=>{
@@ -927,16 +1047,61 @@ function app(){
 
  // ---- Beatmatch meter: the game ----
  const phase=$('.phase'),pm=$('.phase i'),dbpm=$('.dbpm'),streakEl=$('.streak'),bestEl=$('.best'),lockmsg=$('.lockmsg');
- let lockStart=0,best=0;
+ let lockStart=0,best=0,nowLocked=false;
  function beatmatch(now){
    const a=get(0),b=get(1),diff=b.actual-a.actual;
    dbpm.textContent=a.buf&&b.buf?(diff>=0?'+':'')+diff.toFixed(2):'—';
+   nowLocked=false;
    if(!(a.node&&b.node)){pm.style.left='50%';phase.classList.remove('lock');lockStart=0;streakEl.textContent='0.0s';lockmsg.textContent='Play both decks';return}
    const delta=mod((b.pos()-b.offset)/b.beat-(a.pos()-a.offset)/a.beat+.5,1)-.5,locked=Math.abs(delta)<.04&&Math.abs(diff)<.1;
-   pm.style.left=(50+delta*96)+'%';phase.classList.toggle('lock',locked);
+   pm.style.left=(50+delta*96)+'%';phase.classList.toggle('lock',locked);nowLocked=locked;
    if(locked){lockStart||=now;const s=(now-lockStart)/1000;best=Math.max(best,s);streakEl.textContent=s.toFixed(1)+'s';bestEl.textContent=best.toFixed(1)+'s'}
    else{lockStart=0;streakEl.textContent='0.0s'}
    lockmsg.textContent=locked?'Locked':Math.abs(diff)>=.1?'Right is '+(diff>0?'faster':'slower')+' · match tempo':'Right is '+(delta>0?'ahead · hold M':'behind · hold ,')
+ }
+ // ---- Challenges ----
+ const gameBar=$('.game'),ginfo=$('.ginfo'),gscore=$('.gscore'),G={mode:null};
+ let bests={};try{bests=JSON.parse(localStorage.getItem('backspin-best')||'{}')}catch{}
+ function record(k,v,better){if(bests[k]==null||better(v,bests[k])){bests[k]=v;try{localStorage.setItem('backspin-best',JSON.stringify(bests))}catch{}return true}return false}
+ $('.gamebtn').onclick=()=>{gameBar.hidden=!gameBar.hidden;G.mode=null;gscore.textContent='';ginfo.textContent='Pick a challenge. Bests: race '+(bests.match??'—')+'s · drop '+(bests.drop??'—')+' ms · blend '+(bests.blend??'—')+' pts'};
+ function startGame(mode){
+   wake();const a=get(0),b=get(1);if(!a.buf||!b.buf)return msg('Load a track on both decks first.');
+   G.mode=mode;G.cheat=false;G.t0=performance.now();gscore.textContent='';
+   if(!a.node)a.play();
+   if(mode==='match'){b.pause();b.rate(1+(Math.random()<.5?-1:1)*(.03+Math.random()*.05));b.seek(Math.random()*Math.max(1,b.dur-40),false);
+     ginfo.textContent='The right deck is off tempo. Start it (L), match tempo (. and /), nudge (M and ,) until LOCKED for 4 s. Using Sync disqualifies you.'}
+   if(mode==='drop'){b.pause();b.rate(a.actual/b.bpm);b.seek(b.offset,false);b.cue=b.offset;G.tries=[];
+     ginfo.textContent='Right deck is cued on its first beat at matching tempo. Hit L exactly on the 1 of the next bar on the left (the tall lines). 3 tries.'}
+   if(mode==='blend'){cross.value=-100;cross.oninput();G.started=false;G.lockedMs=0;G.totalMs=0;
+     ginfo.textContent='Get both decks playing and LOCKED, then sweep the crossfader (← →) all the way right over at least 8 bars, staying locked.'}
+   render()
+ }
+ root.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>startGame(b.dataset.game));
+ function gameDrop(){
+   const a=get(0);if(!a.node)return;
+   const bars=(a.pos()-a.offset)/a.beat/4,f=bars-Math.round(bars),ms=Math.round(f*4*a.beat/a.speed*1000);
+   G.tries.push(ms);const n=G.tries.length;
+   ginfo.textContent='Try '+n+': '+(Math.abs(ms)<8?'dead on':Math.abs(ms)+' ms '+(ms>0?'late':'early'))+(n<3?'. Resetting…':'');
+   setTimeout(()=>{if(G.mode!=='drop')return;const b=get(1);b.pause();b.seek(b.offset,false);render();
+     if(G.tries.length>=3){const avg=Math.round(G.tries.reduce((x,y)=>x+Math.abs(y),0)/3),grade=avg<15?'Perfect':avg<35?'Great':avg<70?'Good':'Keep practising',nb=record('drop',avg,(x,y)=>x<y);
+       ginfo.textContent=grade+'! Average '+avg+' ms off the 1'+(nb?' · new best!':' · best '+bests.drop+' ms');gscore.textContent=avg+' ms';G.mode=null}},2200)
+ }
+ function gameTick(now){
+   if(!G.mode)return;
+   const el=(performance.now()-G.t0)/1000,a=get(0);
+   if(G.mode==='match'){
+     if(G.cheat){ginfo.textContent='Sync used, so that one does not count. Try again by ear.';gscore.textContent='';G.mode=null;return}
+     gscore.textContent=el.toFixed(1)+'s';
+     if(lockStart&&(now-lockStart)/1000>=4){const t=+el.toFixed(1),nb=record('match',t,(x,y)=>x<y);ginfo.textContent='Locked in '+t+' s'+(nb?' · new best!':' · best '+bests.match+' s');G.mode=null}
+   }
+   if(G.mode==='blend'){
+     const x=+cross.value,b=get(1);
+     if(!G.started&&x>-95&&a.node&&b.node){G.started=true;G.last=now}
+     if(G.started){const dt=now-G.last;G.last=now;G.totalMs+=dt;if(nowLocked)G.lockedMs+=dt;
+       const pct=Math.round(100*G.lockedMs/Math.max(1,G.totalMs));gscore.textContent=pct+'% locked';
+       if(x>=95){const bars=G.totalMs/1000/(4*a.beat/a.speed),score=Math.max(0,pct-(bars<8?Math.round((8-bars)*6):0)),nb=record('blend',score,(p,q)=>p>q);
+         ginfo.textContent='Blend took '+bars.toFixed(1)+' bars, '+pct+'% locked'+(bars<8?' (too quick, penalty)':'')+'. Score '+score+(nb?' · new best!':' · best '+bests.blend);gscore.textContent=score+' pts';G.mode=null}}
+   }
  }
  // ---- Quantize ----
  const qz=$('.qz');qz.onclick=()=>{quant=!quant;qz.classList.toggle('on',quant);msg('Quantize '+(quant?'on: cues snap to the beat and jumps keep the groove.':'off.'))};
@@ -948,7 +1113,7 @@ function app(){
    const len=60/(F.bpm||120)*fxBeats[F.bi],T=ctx.currentTime;
    const hit=decks.slice(1).filter(x=>x.node&&(!F.ch||F.ch===x.id));
    if(!hit.length){F.on=false;msg('Brake needs a playing deck on the FX channel.');return}
-   hit.forEach(d=>{const p0=d.pos(),sp=d.speed,n=d.node;n.playbackRate.cancelScheduledValues(T);n.playbackRate.setValueAtTime(sp,T);n.playbackRate.linearRampToValueAtTime(.001,T+len);
+   hit.forEach(d=>{const p0=d.pos(),sp=d.speed,n=d.node;[n,...(d.extra||[])].forEach(x=>{x.playbackRate.cancelScheduledValues(T);x.playbackRate.setValueAtTime(sp,T);x.playbackRate.linearRampToValueAtTime(.001,T+len)});
      setTimeout(()=>{if(d.node!==n)return;d.stop();d.t=d.bound(p0+sp*len/2);render()},len*1000)});
    setTimeout(()=>{F.on=false;fxApply();render()},len*1000+30)
  }
@@ -1014,7 +1179,96 @@ function app(){
    else if(el.classList.contains('jog')){if(type===0xb0)el._jog?.(d2<64?d2:d2-128)}
    else{const on=type===0xb0?d2>63:type===0x90&&d2>0;if(on)(el._down||(()=>el.click()))();else el._up?.()}
  }
- function bindMidi(){const names=[];access.inputs.forEach(i=>{i.onmidimessage=onMidi;names.push(i.name)});return names}
+ // ---- Built-in DDJ-GRV6 mapping ----
+ const hi14={},jogT=[0,{},{},{},{}],grvOut=[];let grvShift=false;
+ const deckEl=(n,sel)=>{const d=decks[n];if(get(d.side)!==d){sides[d.side]=n;render()}return panels[d.side].s(sel)};
+ const knobEl=(n,name)=>root.querySelector('[aria-label="Deck '+n+' '+name+'"]');
+ const fxMap={0x20:1,0x21:0,0x22:0,0x23:6,0x24:2,0x25:2,0x26:3,0x27:3,0x28:5,0x29:4,0x2a:5,0x2b:7,0x2c:3,0x2d:3};
+ function v14(st,cc,val){if(cc<0x20){hi14[st+':'+cc]=val;return val/127}const m=hi14[st+':'+(cc-0x20)];return m==null?null:(m*128+val)/16383}
+ function grv(ev){
+   const [st,d1,v=0]=ev.data,type=st&0xf0,ch=st&15,on=type===0x90&&v>0,off=type===0x80||(type===0x90&&v===0);
+   // pads: deck 1 = ch 7, deck 2 = ch 9, deck 3 = ch 11, deck 4 = ch 13 (SHIFT = +1)
+   if((type===0x90||type===0x80)&&ch>=7&&ch<=14){
+     const n=1+((ch-7)>>1),shift=(ch-7)%2===1,k=d1&7,bank=d1&0x78,mode={0x00:0,0x20:1,0x30:4,0x60:2,0x50:3,0x10:5}[bank];if(mode==null)return true;
+     const d=decks[n],el=deckEl(n,'.pads button:nth-child('+(k+1)+')');
+     if(on){wake();d.mode=mode;render();if(mode===3)el._down();else el.dispatchEvent(new MouseEvent('click',{shiftKey:shift,bubbles:true}))}else if(off&&mode===3)el._up();
+     return true
+   }
+   if(ch<=3&&(type===0x90||type===0x80)){
+     const n=ch+1,d=decks[n];
+     const btn={0x0b:'.play',0x58:'.sync'}[d1];
+     if((btn||d1===0x0c||d1===0x5c)&&on&&!d.buf){msg('Deck '+n+' is empty. Load a track with the LOAD button.');return true}
+     if(btn){if(on){wake();deckEl(n,btn).click()}return true}
+     if(d1===0x5c){if(on)deckEl(n,'.sync').dispatchEvent(new MouseEvent('click',{shiftKey:true,bubbles:true}));return true}
+     if(d1===0x0c||d1===0x48){deckEl(n,'.play');const pn=panels[d.side];if(on)pn.cueDown(d1===0x48);else if(off)pn.cueUp();return true}
+     if(d1===0x3f){grvShift=on;return true}
+     if(d1===0x36||d1===0x67){const j=jogT[n];if(on){j.touch=true;j.was=!!d.node;if(d.node)d.pause();render()}else if(off&&j.touch){j.touch=false;if(j.was)d.play();render()}return true}
+     if(d1>=0x00&&d1<=0x03){if(on){wake();d.mode=4;deckEl(n,'.pads');d.trigger(d1);render()}return true}            // Drum Swap 1-4: tempo-locked drum loops
+     if(d1>=0x04&&d1<=0x07){if(on){wake();d.mode=3;render();panels[d.side].padDown[d1-4]?.()}else if(off)panels[d.side].padUp[d1-4]?.();return true} // Drum Roll
+     if(d1===0x08){if(on){const k=[4,5,6,7].find(x=>!d.samples[x]);msg(k!=null&&d.capture(k)?'Captured '+d.len+' beats into slot '+(k+1)+'.':'No free capture slot.');render()}return true}
+     if(d1===0x24){if(on){d.silence();render()}return true}                                   // Drum Release
+     if(d1===0x1b||d1===0x1e||d1===0x20||d1===0x22){if(on){d.mode={0x1b:0,0x1e:5,0x20:1,0x22:4}[d1];render()}return true}
+     return false
+   }
+   if(type===0xb0&&ch<=3){
+     const n=ch+1,d=decks[n];
+     if(d1===0x21||d1===0x22||d1===0x23||d1===0x29||d1===0x26){
+       const delta=v-64;if(!d.buf)return true;
+       if(d1===0x29||d1===0x26){d.seek(d.pos()+delta*.15,!!d.node);render();return true}
+       if(jogT[n].touch&&d1===0x22){d.t=clamp(d.pos()+delta*.0035,0,d.dur-.001);render();return true}
+       deckEl(n,'.jog')._jog?.(delta);return true
+     }
+     const lvl=v14(st,d1,v);if(lvl==null)return true;
+     if(d1===0x00||d1===0x20){d.rate(1+(.5-lvl)*.32);render();return true}
+     if(d1===0x13||d1===0x33){const f=root.querySelector('[aria-label="Channel '+n+' level"]');f.value=lvl*100;f.oninput();return true}
+     const kn={0x04:'Trim',0x24:'Trim',0x07:'Hi',0x27:'Hi',0x0b:'Mid',0x2b:'Mid',0x0f:'Low',0x2f:'Low'}[d1];
+     if(kn){knobEl(n,kn)?._set(lvl*2-1);return true}
+     if(d1===0x12||d1===0x32){smooth(d.sgain.gain,lvl);return true}
+     return false
+   }
+   if(type===0xb0&&ch===6){
+     const lvl=v14(st,d1,v);
+     if(d1===0x40){browse(v<64?1:-1);return true}
+     if(lvl==null)return true;
+     if(d1>=0x17&&d1<=0x1a||d1>=0x37&&d1<=0x3a){knobEl((d1&0x1f)-0x16,'Color')?._set(lvl*2-1);return true}
+     if(d1===0x1f||d1===0x3f){cross.value=lvl*200-100;cross.oninput();return true}
+     if(d1===0x08||d1===0x28){master.value=lvl*100;master.oninput();return true}
+     return true
+   }
+   if((type===0x90||type===0x80)&&ch===6){
+     if(on&&d1>=0x46&&d1<=0x49){const n=d1-0x45,d=decks[n];sides[d.side]=n;render();loadTo(d.side);return true}
+     if(on&&d1===0x41)return loadTo(0),true;
+     return true
+   }
+   if(ch===4){
+     if(type===0x90&&on){
+       if(fxMap[d1]!=null){F.type=fxMap[d1];F.bi=fxDefault[F.type];fxApply();msg('Beat FX: '+fxTypes[F.type]);return true}
+       if(d1===0x4a){F.bi=Math.max(0,F.bi-1);fxApply();return true}
+       if(d1===0x4b){F.bi=Math.min(fxBeats.length-1,F.bi+1);fxApply();return true}
+       if(d1===0x47||d1===0x43){wake();F.on=!F.on;fxApply();return true}
+       if(d1>=0x10&&d1<=0x13){F.ch=d1-0x0f;fxApply();return true}
+       if(d1===0x14){F.ch=0;fxApply();return true}
+     }
+     if(type===0xb0&&(d1===0x02||d1===0x22)){const lvl=v14(st,d1,v);if(lvl!=null){F.depth=lvl;$('.fxdepth').value=lvl*100;fxApply()}return true}
+     return true
+   }
+   return false
+ }
+ // LED feedback: light PLAY and CUE, and the Beat FX ON button
+ const ledState={};
+ function leds(){
+   if(!grvOut.length)return;
+   const send=(a,b,c)=>{const k=a+':'+b;if(ledState[k]===c)return;ledState[k]=c;grvOut.forEach(o=>{try{o.send([a,b,c])}catch{}})};
+   for(let n=1;n<=4;n++){const d=decks[n];send(0x90+n-1,0x0b,d.node?0x7f:0);send(0x90+n-1,0x0c,!d.node&&d.buf&&Math.abs(d.pos()-d.cue)<.02?0x7f:0)}
+   send(0x94,0x47,F.on?0x7f:0)
+ }
+ function bindMidi(){
+   const names=[];grvOut.length=0;
+   access.inputs.forEach(i=>{const isGrv=/GRV6/i.test(i.name);i.onmidimessage=isGrv?ev=>{if(!learnEl&&grv(ev))return;onMidi(ev)}:onMidi;names.push(i.name+(isGrv?' (GRV6 mapped)':''))});
+   access.outputs.forEach(o=>{if(/GRV6/i.test(o.name))grvOut.push(o)});
+   return names
+ }
+ if(navigator.requestMIDIAccess&&(()=>{try{return localStorage.getItem('backspin-midi-auto')}catch{}})())navigator.requestMIDIAccess().then(a=>{access=a;const n=bindMidi();midiBtn.classList.toggle('on',n.length>0);access.onstatechange=()=>{const m=bindMidi();midiBtn.classList.toggle('on',m.length>0)};if(n.length)msg('MIDI: '+n.join(', '))}).catch(()=>{});
  midiBtn.onclick=async e=>{
    if(e.shiftKey){maps={};try{localStorage.removeItem('backspin-midi')}catch{}return msg('MIDI mappings cleared.')}
    if(root.classList.contains('learning')){root.classList.remove('learning');learnEl?.classList.remove('learnsel');learnEl=null;midiBtn.textContent='MIDI';return msg('MIDI learn finished. '+Object.keys(maps).length+' controls mapped.')}
@@ -1022,6 +1276,8 @@ function app(){
    try{if(!access){access=await navigator.requestMIDIAccess();access.onstatechange=()=>{const n=bindMidi();midiBtn.classList.toggle('on',n.length>0)}}}
    catch{return msg('MIDI access was blocked. Allow it in the browser and try again.')}
    const names=bindMidi();midiBtn.classList.toggle('on',names.length>0);
+   try{localStorage.setItem('backspin-midi-auto','1')}catch{}
+   if(names.some(n=>/GRV6/i.test(n)))return msg('DDJ-GRV6 found and mapped: decks, pads, jogs, mixer, Color FX, Beat FX and Drum Swap. Click MIDI again any time to learn extra controls.');
    root.classList.add('learning');midiBtn.textContent='Done';
    msg((names.length?'Connected: '+names.join(', ')+'. ':'No controller found yet. Plug one in. ')+'Learn: click a control on screen, then move or press the matching control on your hardware.')
  };
@@ -1042,9 +1298,9 @@ function app(){
  function frame(now){
    requestAnimationFrame(frame);if(now-last<28)return;last=now;
    for(let p of panels)draw(p,false);
-   scopes();fxFollow();
+   scopes();fxFollow();leds();
    for(let s of strips)s.bar.style.height=100*(1-peak(s.d.m))+'%';
-   bar.style.width=100*(1-peak(out))+'%';beatmatch(now)
+   bar.style.width=100*(1-peak(out))+'%';beatmatch(now);gameTick(now)
  }
  requestAnimationFrame(frame)
 }
