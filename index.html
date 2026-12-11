@@ -325,7 +325,7 @@ function createEngine(ctx){
   const fd=ctx.createDelay(.05),ffb=gain(.6),fOut=gain(0),lfo=ctx.createOscillator(),lfoAmt=gain(.0025);
   fd.delayTime.value=.004;lfo.connect(lfoAmt).connect(fd.delayTime);input.connect(fd);fd.connect(ffb).connect(fd);fd.connect(fOut).connect(output);
   const gate=gain(0),gOsc=ctx.createOscillator(),gAmt=gain(0);gOsc.type='square';gOsc.connect(gAmt).connect(gate.gain);input.connect(gate).connect(output);
-  const sw=eq('lowpass',2500,8),swOut=gain(0),sOsc=ctx.createOscillator(),sAmt=gain(0);sOsc.connect(sAmt).connect(sw.frequency);input.connect(sw).connect(swOut).connect(output);
+  const sw=eq('lowpass',1000,6),swOut=gain(0),sOsc=ctx.createOscillator(),sAmt=gain(0);sOsc.connect(sAmt).connect(sw.detune);input.connect(sw).connect(swOut).connect(output);
   const pm=gain(1),pl=ctx.createDelay(4),pr=ctx.createDelay(4),pfb=gain(.55),merge=ctx.createChannelMerger(2),ppOut=gain(0);
   pm.channelCount=1;pm.channelCountMode='explicit';input.connect(pm).connect(pl);pl.connect(merge,0,0);pl.connect(pr);pr.connect(merge,0,1);pr.connect(pfb).connect(pl);merge.connect(ppOut).connect(output);
   lfo.start();gOsc.start();sOsc.start();
@@ -336,7 +336,7 @@ function createEngine(ctx){
    z(rvOut.gain,type===2?depth*1.5:0);
    z(fOut.gain,type===3?.4+depth*.6:0);z(lfo.frequency,1/len);
    z(gate.gain,type===4?1-depth/2:0);z(gAmt.gain,type===4?depth/2:0);z(gOsc.frequency,1/len);
-   z(swOut.gain,type===5?1:0);z(sAmt.gain,type===5?2300*depth:0);z(sOsc.frequency,1/len)
+   z(swOut.gain,type===5?1:0);z(sAmt.gain,type===5?3600*depth:0);z(sOsc.frequency,1/len)
   }}
  }
  const shiftCode=`class BsPitch extends AudioWorkletProcessor{
@@ -374,7 +374,7 @@ function createEngine(ctx){
    this.lp.connect(this.echo);this.echo.connect(gain(.34)).connect(this.echo);this.echo.connect(this.wet).connect(this.m);
    this.dry=gain(1);this.send=gain(0);this.m.connect(this.gain).connect(this.pan);this.pan.connect(this.dry).connect(main);this.pan.connect(this.send).connect(fx.input);
    this.ss=gain(0);this.sf=eq('highpass',20,.9);this.pan.connect(this.ss).connect(this.sf).connect(space);
-   this.ds=gain(0);this.dd=ctx.createDelay(2);this.dfb=gain(.62);this.df=eq('bandpass',1000,.9);this.pan.connect(this.ds).connect(this.dd);this.dd.connect(this.df).connect(this.dfb).connect(this.dd);this.df.connect(main);
+   this.ds=gain(0);this.dd=ctx.createDelay(2);this.dfb=gain(.62);this.df=eq('bandpass',1000,.9);this.pan.connect(this.ds).connect(this.dd);this.dout=gain(1);this.dd.connect(this.dout).connect(main);this.dd.connect(this.df).connect(this.dfb).connect(this.dd);
    this.inp=gain(1);this.inp.connect(this.trim);this.keylock=false;this.shift=0;this.key=-1;
    this.sgain=gain(.8);this.sgain.connect(this.inp);this.samples=[...kits,null,null,null,null];this.voices=[];
    this.serial=0;this.load(null,'',120,0,false)
@@ -634,9 +634,9 @@ function app(){
    const filt=k=>{smooth(d.hp.frequency,18*600**Math.max(0,v*k));smooth(d.lp.frequency,ny*.005**Math.max(0,-v*k))};
    smooth(d.ss.gain,0);smooth(d.ds.gain,0);smooth(d.ng.gain,0);smooth(d.cwet.gain,0);smooth(d.cdry.gain,1);
    if(cfx===0)filt(1);
-   else if(cfx===1){filt(0);smooth(d.ss.gain,a*1.5);d.sf.type=up?'highpass':'lowpass';smooth(d.sf.frequency,up?60*40**a:14000*.04**a)}
-   else if(cfx===2){filt(0);smooth(d.ds.gain,a*1.1);smooth(d.df.frequency,up?900*7**a:900*.18**a)}
-   else if(cfx===3){filt(.55);smooth(d.ng.gain,a*.09);d.nf.type=up?'highpass':'lowpass';smooth(d.nf.frequency,up?300*40**a:12000*.03**a)}
+   else if(cfx===1){filt(0);smooth(d.ss.gain,a*(up?2.4:1.6));d.sf.type=up?'highpass':'lowpass';smooth(d.sf.frequency,up?40*12**a:14000*.06**a)}
+   else if(cfx===2){filt(0);smooth(d.ds.gain,a*1.2);d.df.type=up?'highpass':'lowpass';d.df.Q.value=.7;smooth(d.df.frequency,up?150*12**a:6000*.1**a)}
+   else if(cfx===3){filt(.55);smooth(d.ng.gain,a*(up?.09:.3));d.nf.type=up?'highpass':'lowpass';smooth(d.nf.frequency,up?300*40**a:12000*.03**a)}
    else{const w=Math.min(1,a*1.7);filt(.5);smooth(d.cwet.gain,w);smooth(d.cdry.gain,1-w*.92)}
  }
  function cfxApply(){decks.slice(1).forEach(colorFx);root.querySelectorAll('[data-cfx]').forEach(b=>b.classList.toggle('on',+b.dataset.cfx===cfx))}
