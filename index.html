@@ -5,14 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Backspin DJ mixer</title>
   <style>
-    body { margin:0; min-height:100vh; display:grid; grid-template-columns:minmax(0,1fr); align-items:center; background:#101114 }
+    html,body { margin:0; height:100%; overflow:hidden; background:#101114 }
   </style>
 </head>
 <body>
 <div id="backspin">
   <style>
-  #backspin{box-sizing:border-box;width:100%;--blue:#5adeff;--orange:#ff9958;--dim:#afb4bd;--mono:Menlo,Consolas,monospace;--edge:0 2px 3px #0009,inset 0 1px 1px #ffffff28;display:block;background:radial-gradient(ellipse at 50% -30%,#2d3139,transparent 65%),#101114;color:#edf1f6;font:500 clamp(12px,1.13vw,21px) -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;user-select:none;-webkit-user-select:none;color-scheme:dark;padding:1.1em;border-radius:1em;max-width:90em;margin:auto;
+  #backspin{box-sizing:border-box;width:100%;--blue:#5adeff;--orange:#ff9958;--dim:#afb4bd;--mono:Menlo,Consolas,monospace;--edge:0 2px 3px #0009,inset 0 1px 1px #ffffff28;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden;background:radial-gradient(ellipse at 50% -30%,#2d3139,transparent 65%),#101114;color:#edf1f6;font:500 clamp(12px,1.13vw,21px) -apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;user-select:none;-webkit-user-select:none;color-scheme:dark;padding:.7em 1em;border-radius:0;max-width:100em;margin:0 auto;
    & *{box-sizing:border-box}
+   &>*{flex:none}
+   &>.crate{flex:1 1 0;min-height:0}
    & [hidden]{display:none!important}
    & header,& footer,& .row,& button,& .tools,& .time,& .band,& .wheelrow,& .center{display:flex;align-items:center;gap:.55em}
    & .grow{flex:1;min-width:0}
@@ -35,7 +37,7 @@
    & .console{display:grid;grid-template-columns:minmax(0,1fr) 27% minmax(0,1fr);gap:2px;overflow:hidden;border-radius:.85em;background:#090a0d;border:2px solid #090a0d;box-shadow:0 .35em .55em #0008,0 2px 1px #555}
    & .left{--c:var(--blue)}
    & .right{--c:var(--orange)}
-   & .panel,& .mix{box-shadow:inset 0 1px #ffffff29;background:linear-gradient(150deg,#32363e,#1c1e22);padding:1.08em;min-width:0;display:flex;flex-direction:column;gap:1em}
+   & .panel,& .mix{box-shadow:inset 0 1px #ffffff29;background:linear-gradient(150deg,#32363e,#1c1e22);padding:.9em;min-width:0;display:flex;flex-direction:column;gap:.7em}
    & .over{outline:3px dashed var(--c);outline-offset:-7px}
    & .screen{background:linear-gradient(160deg,#172028,#0b0e13);padding:.94em;border-radius:.55em;border:2px solid #0a0b0d;box-shadow:0 1px #ffffff36}
    & .num{border-radius:.25em;background:var(--c);color:#10151b;display:grid;place-items:center;font-size:1.45em;font-weight:800;width:1.65em;height:1.65em}
@@ -53,18 +55,18 @@
    & .modes button{padding-inline:.2em}
    & .modes button,& .tools button,& .band button{font-size:.69em;text-transform:uppercase;letter-spacing:.04em;font-weight:700;padding:.61em .5em}
    & .pads{grid-template-columns:repeat(8,1fr);margin-top:.57em;gap:.35em}
-   & .pads button{border:2px solid #14171c;font:700 .94em var(--mono);padding:0;height:2.85em;background:linear-gradient(#474951,#363940);color:#adb3bc}
+   & .pads button{border:2px solid #14171c;font:700 .94em var(--mono);padding:0;height:2.4em;background:linear-gradient(#474951,#363940);color:#adb3bc}
    & .pads button.lit{background:linear-gradient(#fff4,#0001),var(--pad);color:#10141a;box-shadow:inset 0 1px 4px #fffa,0 1px #000}
    & .tools{padding-top:.93em;border-top:1px solid #ffffff16;gap:.28em}
    & .tools button{min-width:2.65em;font-size:.74em}
    & .tools .repeat{min-width:6.25em}
    & .tools .sync{min-width:5em;border-color:#686d77}
-   & .wheelrow{justify-content:space-between;flex:1;gap:.35em;padding:.8em .15em .5em}
+   & .wheelrow{justify-content:space-between;flex:1;gap:.35em;padding:.4em .15em .2em}
    & .transport{display:flex;flex-direction:column;gap:1.1em;align-self:flex-end}
    & .transport button{width:4.15em;height:4.15em;font-size:.9em;font-weight:800;border-radius:50%;padding:0;border:2px solid #ffbf53;background:linear-gradient(145deg,#393d42,#14171a);box-shadow:0 0 0 .2em #0a0d10,0 .35em .4em #000c,inset 1px 1px 2px #ffffff48}
    & .transport .play{border-color:#5ab786}
    & .transport .play.on{color:#8bffc7;border-color:#6dfda9;box-shadow:0 0 0 .2em #090a0c,0 0 1em #5bffac70}
-   & .jog{position:relative;aspect-ratio:1;width:65%;min-width:0;padding:0;border-radius:50%;border:1px solid #4f535a;font:inherit;cursor:grab;background:repeating-conic-gradient(#0009 0deg,#0003 3deg,#fff2 3.5deg,#0006 4.5deg),conic-gradient(#22252b,#737886,#1b1c20,#51555e,#17191f,#484e55,#22252b);box-shadow:0 0 0 .22em #0a0b0e,0 0 0 .3em #42464d,0 .55em .95em #000b}
+   & .jog{position:relative;aspect-ratio:1;width:min(60%,11.5em);min-width:0;padding:0;border-radius:50%;border:1px solid #4f535a;font:inherit;cursor:grab;background:repeating-conic-gradient(#0009 0deg,#0003 3deg,#fff2 3.5deg,#0006 4.5deg),conic-gradient(#22252b,#737886,#1b1c20,#51555e,#17191f,#484e55,#22252b);box-shadow:0 0 0 .22em #0a0b0e,0 0 0 .3em #42464d,0 .55em .95em #000b}
    & .jog:before,& .jog:after,& .rotor,& .face{content:'';position:absolute;border-radius:50%;pointer-events:none}
    & .jog:before{inset:5.4%;background:repeating-radial-gradient(#0003 0,#ffffff08 .8px,#0002 1.6px,#0002 2.5px),conic-gradient(from -20deg,#101216,#3a3d40 13%,#111417 25%,#16181b 47%,#3b3f42 62%,#0e1014 79%,#101216);box-shadow:0 0 0 1px #959aa1,0 0 0 4px #08090c}
    & .jog:after{inset:9%;background:repeating-conic-gradient(#eee9 0 .44deg,transparent .44deg 5deg);mask:radial-gradient(closest-side,transparent 94%,black 96%)}
@@ -72,7 +74,7 @@
    & .rotor:before{content:'';display:block;margin:auto;width:.23em;height:15%;background:var(--c);box-shadow:0 0 .5em var(--c);border-radius:.3em}
    & .face{inset:30%;background:radial-gradient(ellipse at top,#282c32,#0a0b10 83%);box-shadow:0 0 0 .14em var(--c),0 0 0 .32em #0e1014;display:grid;place-items:center;color:var(--c);font-size:2.4em;font-weight:700;font-style:italic}
    & .tempo{display:grid;place-items:center;gap:.8em;width:3.5em}
-   & .rail{background:repeating-linear-gradient(#808187 0 1px,transparent 1px 10%);width:2.6em;display:grid;place-items:center;height:12em;border-bottom:1px solid #888}
+   & .rail{background:repeating-linear-gradient(#808187 0 1px,transparent 1px 10%);width:2.6em;display:grid;place-items:center;height:9em;border-bottom:1px solid #888}
    & .rail input,& .fader{writing-mode:vertical-lr;appearance:none;width:.45em;min-width:.45em;height:100%;background:#090a0b;box-shadow:0 1px #ffffff35;cursor:ns-resize}
    & .rail input::-webkit-slider-thumb,& .fader::-webkit-slider-thumb{appearance:none;width:2.3em;height:1.3em;border:1px solid #0a0c10;border-radius:.15em;background:linear-gradient(#464951,#585a62 18%,#24272d 42%,white 43% 57%,#22252b 58%,#484b51 78%,#111317);box-shadow:var(--edge)}
    & .mix{background:linear-gradient(160deg,#292d32,#1b1d21 70%);gap:.85em;padding:1.12em .6em}
@@ -98,10 +100,11 @@
    & .xf{display:flex;align-items:center;height:1.6em;background:repeating-linear-gradient(90deg,#888 0 1px,transparent 1px 5%)}
    & .fade{appearance:none;background:#08090c;width:100%;height:.43em;cursor:ew-resize}
    & .fade::-webkit-slider-thumb{appearance:none;width:1.5em;height:2.45em;border:1px solid #0a0c10;border-radius:.15em;background:linear-gradient(90deg,#34363e,#5a5d65 18%,#22262c 42%,white 43% 57%,#22252b 58%,#494d52 79%,#111317);box-shadow:var(--edge)}
-   & footer{font-size:.8em;padding:1.2em .4em .2em;color:#bec3cc;flex-wrap:wrap;justify-content:space-between}
+   & footer{font-size:.8em;padding:.6em .4em 0;color:#bec3cc;flex-wrap:nowrap;justify-content:space-between}
    & details{font-size:.88em;color:#cbd0da;margin:.9em .3em 0;line-height:1.55}
    & summary{cursor:pointer}
-   & .status{overflow-wrap:anywhere}
+   & .status{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+   & footer>span:last-child{flex:none}
    & dialog{background:#22262d;color:#fff;border:1px solid #4a4d53;border-radius:.8em;padding:1.4em;max-width:95%}
    & dialog input{font-size:17px;width:7em;padding:.5em;background:#121315;border:1px solid #555;border-radius:.35em}
    & dialog::backdrop{background:#030407bb}
@@ -114,11 +117,13 @@
    & .game .gscore{font:700 1.2em var(--mono);color:#7affa9}
    & .game button{font-size:.72em;text-transform:uppercase;letter-spacing:.04em}
    & .gridrow button{font-size:.8em}
+   &.compact .scope,&.compact footer{display:none}
+   &.compact .crate{margin-top:.4em;padding:.4em .6em;gap:.3em}
    & .keyrow{display:flex;align-items:center;gap:.35em;margin-top:.6em}
    & .keyrow button{padding:.35em .6em;font-size:.72em;box-shadow:none;background:#ffffff0d;border-color:#ffffff22}
    & .keyrow .key{font:700 .95em var(--mono);min-width:7.5em;cursor:pointer;text-align:center;color:#edf1f6}
    & .keyrow .mt.on{color:#84efae;border-color:#84efae;background:#171c22}
-   & .scope{height:9em;margin:0 0 .8em;border-radius:.7em;background:#07080a;cursor:default;border:2px solid #090a0d}
+   & .scope{height:7em;margin:0 0 .8em;border-radius:.7em;background:#07080a;cursor:default;border:2px solid #090a0d}
    & .pads button.play{animation:bspulse .45s infinite alternate}
    @keyframes bspulse{to{filter:brightness(1.6);box-shadow:0 0 .8em var(--pad)}}
    & .fxunit{margin:0 0 .8em;background:linear-gradient(160deg,#2a2e35,#1a1c20);border-radius:.85em;border:2px solid #090a0d;padding:.8em 1em;display:flex;flex-wrap:wrap;align-items:center;gap:.6em 1.1em}
@@ -141,11 +146,11 @@
    & .lockrow{justify-content:space-between;font:600 .7em var(--mono);color:var(--dim)}
    & .lockrow b{color:#edf1f6}
    & .phase.lock+.lockrow b{color:#7affa9}
-   & .crate{margin-top:1em;background:linear-gradient(160deg,#25292f,#17191d);border-radius:.85em;border:2px solid #090a0d;padding:.9em 1em;display:flex;flex-direction:column;gap:.7em}
+   & .crate{margin-top:.8em;background:linear-gradient(160deg,#25292f,#17191d);border-radius:.85em;border:2px solid #090a0d;padding:.9em 1em;display:flex;flex-direction:column;gap:.7em}
    & .crate.over{outline:3px dashed #84efae;outline-offset:-6px}
    & .crate .row{flex-wrap:wrap}
    & .crate input[type=search]{font:inherit;font-size:.85em;background:#101114;border:1px solid #4a4e56;border-radius:.4em;padding:.45em .7em;color:inherit;cursor:text;width:14em;user-select:text}
-   & .tracks{max-height:16em;overflow:auto;border-radius:.5em;background:#0d0f12;font-size:.85em}
+   & .tracks{flex:1 1 0;min-height:0;overflow:auto;border-radius:.5em;background:#0d0f12;font-size:.85em}
    & .tracks table{width:100%;border-collapse:collapse}
    & .tracks th{position:sticky;top:0;background:#1b1e23;text-align:left;font-size:.75em;color:var(--dim);letter-spacing:.1em;text-transform:uppercase;padding:.5em .7em;cursor:pointer}
    & .tracks td{padding:.42em .7em;border-top:1px solid #ffffff0d;white-space:nowrap}
@@ -160,7 +165,7 @@
    & .tracks .on1{color:var(--blue)}& .tracks .on2{color:var(--orange)}
    & .empty{padding:1.4em;text-align:center;color:var(--dim)}
    & .keymap{position:fixed;inset:0;z-index:10;background:#030407d8;display:grid;place-items:center;padding:1em}
-   & .keymap>div{background:#1f2329;border:1px solid #4a4e56;border-radius:1em;padding:1.4em 1.6em;max-width:60em;width:100%;display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.4em;font-size:.9em}
+   & .keymap>div{max-height:92vh;overflow:auto;background:#1f2329;border:1px solid #4a4e56;border-radius:1em;padding:1.4em 1.6em;max-width:60em;width:100%;display:grid;grid-template-columns:1fr 1fr 1fr;gap:1.4em;font-size:.9em}
    & .keymap h3{margin:0 0 .5em;font-size:.95em;letter-spacing:.08em;text-transform:uppercase}
    & .keymap .left h3{color:var(--blue)}& .keymap .right h3{color:var(--orange)}
    & .keymap dl{display:grid;grid-template-columns:auto 1fr;gap:.35em .8em;margin:0}
@@ -169,8 +174,6 @@
    & .keymap p{grid-column:1/-1;margin:0;color:var(--dim);font-size:.9em}
    & kbd{font:700 .9em var(--mono);border:1px solid #4a4e56;border-radius:.3em;padding:0 .3em;background:#0d0f12}
    @media(max-width:720px){& .keymap>div{grid-template-columns:1fr}}
-   @media(max-width:1040px){& .console{grid-template-columns:1fr 1fr} & .mix{grid-row:2;grid-column:1/-1} & .band{display:grid;grid-template-columns:3em repeat(5,1fr) 4em 23%;border:none} & .strips{display:grid;gap:1em} & .bar{height:auto} & .bar .rail{height:2em;width:95%;background:transparent} & .fader{direction:ltr;writing-mode:horizontal-tb;width:100%;height:.5em} & .bar .vu{height:2.7em} & .blend{padding-inline:15%} & .tempo .rail{height:10em} & .wheelrow{justify-content:space-around}}
-   @media(max-width:720px){& .console{display:flex;flex-direction:column} & .mix{order:3} & .panel{padding:.9em} & .strips{display:flex;gap:0} & .band{display:flex} & .bar{height:7em} & .bar .rail{height:100%;width:2.6em;background:repeating-linear-gradient(#888 0 1px,transparent 1px 10%)} & .fader{writing-mode:vertical-lr;direction:rtl;width:.45em;height:100%} & .bar .vu{height:100%} & header small,& .meter,& .tools .label{display:none} & .jog{max-width:22em} & .time .remain{display:none} & .transport button{width:3.6em;height:3.6em} & .wheelrow{gap:.2em} & .pads{gap:.17em} & .tools{gap:.17em}}
   }
   </style>
   <header><strong>Backspin</strong><small>4-channel mixer</small><span class="grow"></span><button class="gamebtn">🎮 Challenges</button><button class="qz" data-key="'">Quantize</button><button class="midi" title="Connect a MIDI controller. Click, then click a control and move the matching control on your hardware. Shift-click clears mappings.">MIDI</button><button class="keysbtn" data-key="`">⌨ Keys</button><button class="start" data-key="Space">▶ Play both</button><button class="rec">Record</button><small>Master</small><input class="master" type="range" aria-label="Master volume" value="65"><div class="meter"><i></i></div><button class="offline">Save offline</button></header>
@@ -186,9 +189,9 @@
    <section class="right"><h3>Right deck</h3><dl><dt>L</dt><dd>Play / pause</dd><dt>K</dt><dd>Cue: hold to preview, tap while playing to return (Shift: start)</dd><dt>J</dt><dd>Sync to left (Shift: key sync)</dd><dt>H</dt><dd>Loop on / off (Shift: key lock)</dd><dt>Y</dt><dd>Next pad mode (Sampler, Stems)</dd><dt>7 8 9 0</dt><dd>Pads 1–4</dd><dt>U I O P</dt><dd>Pads 5–8 (Shift: clear cue)</dd><dt>M / ,</dt><dd>Hold to nudge slower / faster (Shift: harder)</dd><dt>. / /</dt><dd>Tempo − / + (Shift: bigger)</dd><dt>;</dt><dd>Echo</dd><dt>]</dt><dd>Swap deck 2 ↔ 4</dd><dt>N</dt><dd>Load crate track</dd></dl></section>
    <section><h3>Mixer</h3><dl><dt>← →</dt><dd>Crossfader (Shift: jump)</dd><dt>\</dt><dd>Centre crossfader</dd><dt>Space</dt><dd>Play both together</dd><dt>Esc</dt><dd>Stop everything</dd><dt>↑ ↓</dt><dd>Browse crate</dd><dt>`</dt><dd>This map</dd><dt>Shift+`</dt><dd>Hide key badges</dd><dt>5</dt><dd>Beat FX on / off (Shift: next Color FX)</dd><dt>6</dt><dd>Next effect (Shift: next channel)</dd><dt>- / =</dt><dd>FX beats (Shift: zoom waveforms)</dd><dt>'</dt><dd>Quantize</dd></dl></section>
    <p>Sampler pads: 1–4 are drum loops that lock to the deck's beat (tap to start or stop, layer them over a track). 5–8 capture the current loop length from the track. Shift+pad clears.</p>
+   <p>Open the saved HTML file in desktop Chrome to mix offline. Load local MP3 or WAV tracks. Switch decks with 1/3 and 2/4 on the console. Switching keeps audio playing. Press Escape to pause all four. Record captures the stereo master. Click Stop to download your take before closing.</p>   <p>Click the waveform to seek or drag the jog wheel sideways for finer positioning. Cue marks a paused position and returns to it during playback. Shift-click Cue to rewind. Tap an empty hot cue to set it, a lit one to play it, or Shift-click to delete it. Hold a Roll pad to repeat and release to resume the underlying timeline.</p>   <p>Drag knobs vertically and double-click to reset. Sync matches the opposite deck once, including beat phase if both play. Edit BPM for an imprecise estimate or Shift-click BPM to mark the current beat. Tempo also changes pitch. The filter cuts highs to the left and lows to the right. Echo adds a half-beat delay. The channel meters are pre-fader.</p>   <p>Files stay on this device. Reloading clears your session. Save offline downloads a fresh copy of the mixer without your imported music.</p>
    <p>The game: get both decks to the same BPM, then hold the nudge keys until the beatmatch marker sits in the green centre. Keep it locked to build your streak.</p>
   </div></div>
-  <details><summary>Playing a set</summary><p>Open the saved HTML file in desktop Chrome to mix offline. Load local MP3 or WAV tracks. Switch decks with 1/3 and 2/4 on the console. Switching keeps audio playing. Press Escape to pause all four. Record captures the stereo master. Click Stop to download your take before closing.</p><p>Click the waveform to seek or drag the jog wheel sideways for finer positioning. Cue marks a paused position and returns to it during playback. Shift-click Cue to rewind. Tap an empty hot cue to set it, a lit one to play it, or Shift-click to delete it. Hold a Roll pad to repeat and release to resume the underlying timeline.</p><p>Drag knobs vertically and double-click to reset. Sync matches the opposite deck once, including beat phase if both play. Edit BPM for an imprecise estimate or Shift-click BPM to mark the current beat. Tempo also changes pitch. The filter cuts highs to the left and lows to the right. Echo adds a half-beat delay. The channel meters are pre-fader.</p><p>Files stay on this device. Reloading clears your session. Save offline downloads a fresh copy of the mixer without your imported music.</p></details>
   <dialog><form><p>Original track tempo in BPM</p><div class="row"><input type="number" min="30" max="300" step=".01" required aria-label="Original BPM"><button type="button">Cancel</button><button type="submit">Apply</button></div><p class="label" style="margin:1.1em 0 .5em">Beat grid</p><div class="row gridrow"><button type="button" data-grid="half">½ BPM</button><button type="button" data-grid="double">×2 BPM</button><button type="button" data-grid="tap">Tap tempo</button></div><div class="row gridrow" style="margin-top:.45em"><button type="button" data-grid="-">◀ Grid 10 ms</button><button type="button" data-grid="+">Grid 10 ms ▶</button><button type="button" data-grid="one">Beat 1 = playhead</button></div><p class="label gridmsg" style="margin:.8em 0 0;text-transform:none;letter-spacing:0"></p></form></dialog>
 </div>
 <script>
@@ -1063,7 +1066,7 @@ onmessage=async e=>{
  const gameBar=$('.game'),ginfo=$('.ginfo'),gscore=$('.gscore'),G={mode:null};
  let bests={};try{bests=JSON.parse(localStorage.getItem('backspin-best')||'{}')}catch{}
  function record(k,v,better){if(bests[k]==null||better(v,bests[k])){bests[k]=v;try{localStorage.setItem('backspin-best',JSON.stringify(bests))}catch{}return true}return false}
- $('.gamebtn').onclick=()=>{gameBar.hidden=!gameBar.hidden;G.mode=null;gscore.textContent='';ginfo.textContent='Pick a challenge. Bests: race '+(bests.match??'—')+'s · drop '+(bests.drop??'—')+' ms · blend '+(bests.blend??'—')+' pts'};
+ $('.gamebtn').onclick=()=>{gameBar.hidden=!gameBar.hidden;setTimeout(fit,0);G.mode=null;gscore.textContent='';ginfo.textContent='Pick a challenge. Bests: race '+(bests.match??'—')+'s · drop '+(bests.drop??'—')+' ms · blend '+(bests.blend??'—')+' pts'};
  function startGame(mode){
    wake();const a=get(0),b=get(1);if(!a.buf||!b.buf)return msg('Load a track on both decks first.');
    G.mode=mode;G.cheat=false;G.t0=performance.now();gscore.textContent='';
@@ -1293,7 +1296,22 @@ onmessage=async e=>{
  for(let i=0;i<2;i++){decks[i+1].load(demo(ctx,i),i?'Kopje Sunrise':'Mbare After Dark',122,0,true);decks[i+1].key=18}
  root.querySelectorAll('[data-cfx]').forEach(b=>b.onclick=()=>{cfx=+b.dataset.cfx;cfxApply();msg('Color FX: '+cfxTypes[cfx]+'. Turn the Color knob on any channel: left and right do different things.')});
  root.querySelectorAll('header button,header input,.console button,.console input,.fxunit button,.fxunit input').forEach((el,i)=>el.dataset.mid=i);
- fxApply();render();crate();window.addEventListener('resize',()=>panels.forEach(p=>draw(p,true)));
+ fxApply();render();crate();
+ // ---- Always fit the window: find the largest size where everything fits ----
+ const crateEl=$('.crate');let fitting=false;
+ function fit(){
+   if(fitting)return;fitting=true;
+   const H=innerHeight,W=document.documentElement.clientWidth;
+   const ok=f=>{root.style.fontSize=f+'px';const need=root.classList.contains('compact')?3.5*f:Math.min(9*f,H*.18);return root.scrollHeight<=H+1&&root.scrollWidth<=W+1&&crateEl.getBoundingClientRect().height>=need};
+   const search=()=>{let lo=4,hi=22;if(ok(hi))return hi;for(let i=0;i<11;i++){const m=(lo+hi)/2;if(ok(m))lo=m;else hi=m}return lo};
+   root.classList.remove('compact');let lo=search();
+   if(lo<7.5){root.classList.add('compact');const c=search();if(c>lo)lo=c;else{root.classList.remove('compact');lo=search()}}
+   root.style.fontSize=lo.toFixed(2)+'px';fitting=false;
+   panels.forEach(p=>draw(p,true))
+ }
+ let fitT;window.addEventListener('resize',()=>{clearTimeout(fitT);fitT=setTimeout(fit,60)});
+ new ResizeObserver(()=>{clearTimeout(fitT);fitT=setTimeout(fit,60)}).observe(document.documentElement);
+ fit();
  let last=-100;
  function frame(now){
    requestAnimationFrame(frame);if(now-last<28)return;last=now;
