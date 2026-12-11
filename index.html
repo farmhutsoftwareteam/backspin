@@ -109,7 +109,7 @@
    & .cfx button{font-size:.62em;padding:.45em .5em;text-transform:uppercase;letter-spacing:.03em}
    & .keyrow{display:flex;align-items:center;gap:.35em;margin-top:.6em}
    & .keyrow button{padding:.35em .6em;font-size:.72em;box-shadow:none;background:#ffffff0d;border-color:#ffffff22}
-   & .keyrow .key{font:700 .95em var(--mono);min-width:7.5em;text-align:center;color:#edf1f6}
+   & .keyrow .key{font:700 .95em var(--mono);min-width:7.5em;cursor:pointer;text-align:center;color:#edf1f6}
    & .keyrow .mt.on{color:#84efae;border-color:#84efae;background:#171c22}
    & .scope{height:9em;margin:0 0 .8em;border-radius:.7em;background:#07080a;cursor:default;border:2px solid #090a0d}
    & .pads button.play{animation:bspulse .45s infinite alternate}
@@ -281,12 +281,13 @@ function detect(x,sr){
   ac[k]=r/power
  }
  function corr(t){const k=Math.floor(t);return (1-t+k)*(ac[k]||0)+(t-k)*(ac[k+1]||0)}
- let best=0,bpm=0;
+ let best=0,bpm=0;const scores=[];
  for(let v=72;v<=180;v+=.1){
   const h=60/dt/v,sc=(corr(h)+.74*corr(h*2)+.52*corr(h*3)+.43*corr(h*4))*(1-.0017*Math.abs(v-123));
-  if(sc>best){best=sc;bpm=v}
+  scores.push(sc);if(sc>best){best=sc;bpm=v}
  }
- if(best<.12)return fail;
+ scores.sort((x,y)=>x-y);
+ if(best<.12||best/(scores[scores.length>>1]||1e-9)<1.6)return fail;
  let score=0,origin=0,raw=bpm;
  for(let v=raw-1;v<=raw+1;v+=.02){
    const T=60/dt/v,N=Math.round(T),bin=new Float32Array(N);
@@ -581,6 +582,7 @@ function app(){
   s('.kdn').onclick=go(d=>{if(!d.ps)return noLock();d.shift=Math.max(-12,d.shift-1);d.tune()});
   s('.kup').onclick=go(d=>{if(!d.ps)return noLock();d.shift=Math.min(12,d.shift+1);d.tune()});
   s('.key').ondblclick=go(d=>{d.shift=0;d.tune()});
+  s('.key').onclick=e=>{if(!e.shiftKey)return;camelotFirst=!camelotFirst;try{localStorage.setItem('backspin-keys',camelotFirst?'camelot':'musical')}catch{}render();crate();msg('Keys shown in '+(camelotFirst?'Camelot':'musical')+' notation. Shift-click a key to switch.')};
   s('.ksync').onclick=go(d=>keySync(d,get(1-i)));
   function resizeLoop(d,f){d.len=clamp(d.len*f,.25,32);if(d.loop)d.setLoop(d.len,d.loop.begin)}
   s('.half').onclick=go(d=>resizeLoop(d,.5));s('.twice').onclick=go(d=>resizeLoop(d,2));
@@ -669,8 +671,11 @@ function app(){
  
  const KEYS=['C','C♯','D','E♭','E','F','F♯','G','A♭','A','B♭','B'];
  const tonic=(k,o)=>((k%12+Math.round(o))%12+12)%12,relMaj=(k,o)=>(tonic(k,o)+(k>=12?3:0))%12;
+ let camelotFirst=true;try{camelotFirst=localStorage.getItem('backspin-keys')!=='musical'}catch{}
  const keyName=(k,o)=>k<0?'—':KEYS[tonic(k,o)]+(k>=12?'m':'');
  const camelot=(k,o)=>k<0?'':((relMaj(k,o)*7)%12+7)%12+1+(k>=12?'A':'B');
+ const keyLabel=(k,o)=>k<0?'—':camelotFirst?camelot(k,o):keyName(k,o),keyOther=(k,o)=>k<0?'':camelotFirst?keyName(k,o):camelot(k,o);
+ const camSort=t=>t.key<0||!t.done?99:+camelot(t.key,0).slice(0,-1)*2+(t.key>=12?0:1);
  function compatible(a,b){
    if(a.key<0||b.key<0||!a.buf||!b.buf)return null;
    const na=+camelot(a.key,a.semis).slice(0,-1),nb=+camelot(b.key,b.semis).slice(0,-1),la=a.key>=12,lb=b.key>=12,dn=Math.min((na-nb+12)%12,(nb-na+12)%12);
@@ -684,11 +689,11 @@ function app(){
    d.keylock=true;
    const want=relMaj(b.key,b.semis),have=relMaj(d.key,0);let n=((want-have)%12+12)%12;if(n>6)n-=12;
    d.shift=n;d.tune();render();
-   msg('Deck '+d.id+' shifted '+(n>0?'+':'')+n+' semitones to '+keyName(d.key,d.semis)+' ('+camelot(d.key,d.semis)+'), matching deck '+b.id+'.')
+   msg('Deck '+d.id+' shifted '+(n>0?'+':'')+n+' semitones to '+camelot(d.key,d.semis)+' ('+keyName(d.key,d.semis)+'), matching deck '+b.id+'.')
  }
  function tempo(p,d){
   const ks=p.s('.key'),ok=compatible(d,get(1-p.i));
-  ks.textContent=d.key<0?'—':keyName(d.key,d.semis)+' '+camelot(d.key,d.semis)+(d.shift?' ('+(d.shift>0?'+':'')+d.shift+')':'');
+  ks.textContent=d.key<0?'—':keyLabel(d.key,d.semis)+'  '+keyOther(d.key,d.semis)+(d.shift?' ('+(d.shift>0?'+':'')+d.shift+')':'');
   ks.style.color=ok===null?'':ok?'#84efae':'#ff9a8f';ks.title=ok===null?'':ok?'Harmonically compatible with the other deck':'Key clash with the other deck. Try key sync.';
   p.s('.mt').classList.toggle('on',d.keylock);
   const v=(d.speed-1)*100,limit=Math.abs(v)>16.001?50:16;
@@ -802,7 +807,7 @@ function app(){
  function view(){
    const q=search.value.trim().toLowerCase();
    const list=tracks.filter(t=>!q||t.name.toLowerCase().includes(q));
-   if(sortKey)list.sort((a,b)=>(sortKey==='name'?a.name.localeCompare(b.name):(a[sortKey]||0)-(b[sortKey]||0))*sortDir);
+   if(sortKey)list.sort((a,b)=>(sortKey==='name'?a.name.localeCompare(b.name):sortKey==='key'?camSort(a)-camSort(b):(a[sortKey]||0)-(b[sortKey]||0))*sortDir);
    return list
  }
  function crate(){
@@ -813,7 +818,7 @@ function app(){
    tbody.innerHTML=list.map((t,n)=>{
      const on=[0,1].filter(k=>get(k).track===t).map(k=>` <b class="on${k+1}">${k?'R':'L'}</b>`).join('');
      const bpm=t.bad?'—':t.done?(t.bpm?(t.bpm%1?t.bpm.toFixed(2):t.bpm):'?'):'…';
-     return `<tr data-n="${n}"${n===sel?' class="sel"':''}><td class="t">${esc(t.name)}${on}${t.bad?' <span class="label">unreadable</span>':''}</td><td class="n">${bpm}</td><td class="n">${t.done&&t.key>=0?keyName(t.key,0)+' '+camelot(t.key,0):''}</td><td class="n">${t.dur?fmt(t.dur):''}</td><td><div class="row" style="gap:.3em"><button data-side="0">◀ L</button><button data-side="1">R ▶</button></div></td></tr>`
+     return `<tr data-n="${n}"${n===sel?' class="sel"':''}><td class="t">${esc(t.name)}${on}${t.bad?' <span class="label">unreadable</span>':''}</td><td class="n">${bpm}</td><td class="n" title="${t.done&&t.key>=0?keyOther(t.key,0):''}">${t.done&&t.key>=0?keyLabel(t.key,0):''}</td><td class="n">${t.dur?fmt(t.dur):''}</td><td><div class="row" style="gap:.3em"><button data-side="0">◀ L</button><button data-side="1">R ▶</button></div></td></tr>`
    }).join('')
  }
  function browse(dir){
