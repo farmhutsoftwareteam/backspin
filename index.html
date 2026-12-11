@@ -104,6 +104,9 @@
    & dialog{background:#22262d;color:#fff;border:1px solid #4a4d53;border-radius:.8em;padding:1.4em;max-width:95%}
    & dialog input{font-size:17px;width:7em;padding:.5em;background:#121315;border:1px solid #555;border-radius:.35em}
    & dialog::backdrop{background:#030407bb}
+   & .cfx{display:flex;flex-wrap:wrap;justify-content:center;gap:.25em;padding-bottom:.5em;border-bottom:1px solid #ffffff16}
+   & .cfx .label{width:100%;text-align:center}
+   & .cfx button{font-size:.62em;padding:.45em .5em;text-transform:uppercase;letter-spacing:.03em}
    & .keyrow{display:flex;align-items:center;gap:.35em;margin-top:.6em}
    & .keyrow button{padding:.35em .6em;font-size:.72em;box-shadow:none;background:#ffffff0d;border-color:#ffffff22}
    & .keyrow .key{font:700 .95em var(--mono);min-width:7.5em;text-align:center;color:#edf1f6}
@@ -111,7 +114,7 @@
    & .scope{height:9em;margin:0 0 .8em;border-radius:.7em;background:#07080a;cursor:default;border:2px solid #090a0d}
    & .pads button.play{animation:bspulse .45s infinite alternate}
    @keyframes bspulse{to{filter:brightness(1.6);box-shadow:0 0 .8em var(--pad)}}
-   & .fxunit{margin-top:1em;background:linear-gradient(160deg,#2a2e35,#1a1c20);border-radius:.85em;border:2px solid #090a0d;padding:.8em 1em;display:flex;flex-wrap:wrap;align-items:center;gap:.6em 1.1em}
+   & .fxunit{margin:0 0 .8em;background:linear-gradient(160deg,#2a2e35,#1a1c20);border-radius:.85em;border:2px solid #090a0d;padding:.8em 1em;display:flex;flex-wrap:wrap;align-items:center;gap:.6em 1.1em}
    & .fxunit .grp{display:flex;align-items:center;gap:.3em}
    & .fxunit button{font-size:.72em;text-transform:uppercase;letter-spacing:.04em;padding:.55em .7em}
    & .fxbeats{font:700 1em var(--mono);min-width:3.4em;text-align:center;color:#ffcf6d}
@@ -165,15 +168,15 @@
   </style>
   <header><strong>Backspin</strong><small>4-channel mixer</small><span class="grow"></span><button class="qz" data-key="'">Quantize</button><button class="midi" title="Connect a MIDI controller. Click, then click a control and move the matching control on your hardware. Shift-click clears mappings.">MIDI</button><button class="keysbtn" data-key="`">⌨ Keys</button><button class="start" data-key="Space">▶ Play both</button><button class="rec">Record</button><small>Master</small><input class="master" type="range" aria-label="Master volume" value="65"><div class="meter"><i></i></div><button class="offline">Save offline</button></header>
   <canvas class="scope" aria-label="Scrolling waveforms"></canvas>
-  <div class="console"><section class="panel left"></section><section class="mix"><b class="cap label">Mixer</b><div class="strips"></div><div class="blend"><div class="row label" style="justify-content:space-between"><b style="color:#5adeff">1 + 3</b>Crossfader<b style="color:#ff9958">2 + 4</b></div><div class="xf"><input aria-label="Crossfader" class="fade" type="range" min="-100" max="100" value="0"></div><div class="row label" style="justify-content:space-between;margin-top:.3em"><span>Beatmatch</span><span class="lockmsg">Play both decks</span></div><div class="phase" title="Beat phase of right deck vs left. Centre and green means locked."><i></i></div><div class="row lockrow"><span>Δ <b class="dbpm">—</b></span><span>Lock <b class="streak">0.0s</b></span><span>Best <b class="best">0.0s</b></span></div></div></section><section class="panel right"></section></div>
-  <section class="fxunit"><b class="label" style="color:#ffcf6d">Beat FX</b><div class="grp fxtypes"><button data-fx="0" data-key=6>Echo</button><button data-fx="1">Delay</button><button data-fx="2">Reverb</button><button data-fx="3">Flanger</button><button data-fx="4">Trans</button><button data-fx="5">Filter</button></div><div class="grp"><button class="bdown" data-key="-">◀</button><b class="fxbeats">3/4</b><button class="bup" data-key="=">▶</button></div><div class="grp fxch"><span class="label">Ch</span><button data-fxch="1">1</button><button data-fxch="2">2</button><button data-fxch="3">3</button><button data-fxch="4">4</button><button data-fxch="0">M</button></div><label class="grp label">Depth <input class="fxdepth" type="range" value="50" aria-label="Beat FX depth"></label><span class="grow"></span><button class="fxon" data-key="5">FX on</button></section>
+  <section class="fxunit"><b class="label" style="color:#ffcf6d">Beat FX</b><div class="grp fxtypes"><button data-fx="0" data-key=6>Echo</button><button data-fx="1">Delay</button><button data-fx="2">Reverb</button><button data-fx="3">Flanger</button><button data-fx="4">Trans</button><button data-fx="5">Filter</button><button data-fx="6">Ping pong</button><button data-fx="7">Brake</button></div><div class="grp"><button class="bdown" data-key="-">◀</button><b class="fxbeats">3/4</b><button class="bup" data-key="=">▶</button></div><div class="grp fxch"><span class="label">Ch</span><button data-fxch="1">1</button><button data-fxch="2">2</button><button data-fxch="3">3</button><button data-fxch="4">4</button><button data-fxch="0">M</button></div><label class="grp label">Depth <input class="fxdepth" type="range" value="50" aria-label="Beat FX depth"></label><span class="grow"></span><button class="fxon" data-key="5">FX on</button></section>
+  <div class="console"><section class="panel left"></section><section class="mix"><b class="cap label">Mixer</b><div class="cfx"><span class="label">Color FX</span><button data-cfx="0" class=on>Filter</button><button data-cfx="1">Space</button><button data-cfx="2">Dub echo</button><button data-cfx="3">Noise</button><button data-cfx="4">Crush</button></div><div class="strips"></div><div class="blend"><div class="row label" style="justify-content:space-between"><b style="color:#5adeff">1 + 3</b>Crossfader<b style="color:#ff9958">2 + 4</b></div><div class="xf"><input aria-label="Crossfader" class="fade" type="range" min="-100" max="100" value="0"></div><div class="row label" style="justify-content:space-between;margin-top:.3em"><span>Beatmatch</span><span class="lockmsg">Play both decks</span></div><div class="phase" title="Beat phase of right deck vs left. Centre and green means locked."><i></i></div><div class="row lockrow"><span>Δ <b class="dbpm">—</b></span><span>Lock <b class="streak">0.0s</b></span><span>Best <b class="best">0.0s</b></span></div></div></section><section class="panel right"></section></div>
   <section class="crate"><div class="row"><b class="label" style="color:#edf1f6">Crate</b><span class="count label"></span><span class="grow"></span><input type="search" placeholder="Search tracks" aria-label="Search crate"><button class="addfiles">＋ Add tracks</button><button class="addfolder">＋ Add folder</button><input class="pickfiles" type="file" multiple accept="audio/*,.wav,.mp3,.m4a,.flac,.ogg,.aif,.aiff" hidden><input class="pickfolder" type="file" webkitdirectory multiple hidden></div>
   <div class="tracks"><table><thead><tr><th data-sort="name">Track</th><th data-sort="bpm">BPM</th><th data-sort="key">Key</th><th data-sort="dur">Time</th><th>Load</th></tr></thead><tbody></tbody></table><div class="empty">Drop music here or add a folder. Your purchased downloads (Beatport, Bandcamp, anything DRM-free) work. <kbd>↑</kbd><kbd>↓</kbd> browse · <kbd>B</kbd> load left · <kbd>N</kbd> load right</div></div></section>
   <footer><span class="status" role="status">Play both demos, or add your music to the crate below. Press ` for the keyboard map.</span><span><kbd>A</kbd>/<kbd>L</kbd> play · <kbd>Z</kbd><kbd>X</kbd> / <kbd>M</kbd><kbd>,</kbd> nudge · <kbd>←</kbd><kbd>→</kbd> fade · <kbd>`</kbd> all keys</span></footer>
   <div class="keymap" hidden><div>
-   <section class="left"><h3>Left deck</h3><dl><dt>A</dt><dd>Play / pause</dd><dt>S</dt><dd>Cue (Shift: back to start)</dd><dt>D</dt><dd>Sync to right (Shift: key sync)</dd><dt>F</dt><dd>Loop on / off (Shift: key lock)</dd><dt>T</dt><dd>Next pad mode (5th: Sampler)</dd><dt>1 2 3 4</dt><dd>Pads 1–4</dd><dt>Q W E R</dt><dd>Pads 5–8 (Shift: clear cue)</dd><dt>Z / X</dt><dd>Hold to nudge slower / faster (Shift: harder)</dd><dt>C / V</dt><dd>Tempo − / + (Shift: bigger)</dd><dt>G</dt><dd>Echo</dd><dt>[</dt><dd>Swap deck 1 ↔ 3</dd><dt>B</dt><dd>Load crate track</dd></dl></section>
-   <section class="right"><h3>Right deck</h3><dl><dt>L</dt><dd>Play / pause</dd><dt>K</dt><dd>Cue (Shift: back to start)</dd><dt>J</dt><dd>Sync to left (Shift: key sync)</dd><dt>H</dt><dd>Loop on / off (Shift: key lock)</dd><dt>Y</dt><dd>Next pad mode (5th: Sampler)</dd><dt>7 8 9 0</dt><dd>Pads 1–4</dd><dt>U I O P</dt><dd>Pads 5–8 (Shift: clear cue)</dd><dt>M / ,</dt><dd>Hold to nudge slower / faster (Shift: harder)</dd><dt>. / /</dt><dd>Tempo − / + (Shift: bigger)</dd><dt>;</dt><dd>Echo</dd><dt>]</dt><dd>Swap deck 2 ↔ 4</dd><dt>N</dt><dd>Load crate track</dd></dl></section>
-   <section><h3>Mixer</h3><dl><dt>← →</dt><dd>Crossfader (Shift: jump)</dd><dt>\</dt><dd>Centre crossfader</dd><dt>Space</dt><dd>Play both together</dd><dt>Esc</dt><dd>Stop everything</dd><dt>↑ ↓</dt><dd>Browse crate</dd><dt>`</dt><dd>This map</dd><dt>Shift+`</dt><dd>Hide key badges</dd><dt>5</dt><dd>Beat FX on / off</dd><dt>6</dt><dd>Next effect (Shift: next channel)</dd><dt>- / =</dt><dd>FX beats (Shift: zoom waveforms)</dd><dt>'</dt><dd>Quantize</dd></dl></section>
+   <section class="left"><h3>Left deck</h3><dl><dt>A</dt><dd>Play / pause</dd><dt>S</dt><dd>Cue: hold to preview, tap while playing to return (Shift: start)</dd><dt>D</dt><dd>Sync to right (Shift: key sync)</dd><dt>F</dt><dd>Loop on / off (Shift: key lock)</dd><dt>T</dt><dd>Next pad mode (5th: Sampler)</dd><dt>1 2 3 4</dt><dd>Pads 1–4</dd><dt>Q W E R</dt><dd>Pads 5–8 (Shift: clear cue)</dd><dt>Z / X</dt><dd>Hold to nudge slower / faster (Shift: harder)</dd><dt>C / V</dt><dd>Tempo − / + (Shift: bigger)</dd><dt>G</dt><dd>Echo</dd><dt>[</dt><dd>Swap deck 1 ↔ 3</dd><dt>B</dt><dd>Load crate track</dd></dl></section>
+   <section class="right"><h3>Right deck</h3><dl><dt>L</dt><dd>Play / pause</dd><dt>K</dt><dd>Cue: hold to preview, tap while playing to return (Shift: start)</dd><dt>J</dt><dd>Sync to left (Shift: key sync)</dd><dt>H</dt><dd>Loop on / off (Shift: key lock)</dd><dt>Y</dt><dd>Next pad mode (5th: Sampler)</dd><dt>7 8 9 0</dt><dd>Pads 1–4</dd><dt>U I O P</dt><dd>Pads 5–8 (Shift: clear cue)</dd><dt>M / ,</dt><dd>Hold to nudge slower / faster (Shift: harder)</dd><dt>. / /</dt><dd>Tempo − / + (Shift: bigger)</dd><dt>;</dt><dd>Echo</dd><dt>]</dt><dd>Swap deck 2 ↔ 4</dd><dt>N</dt><dd>Load crate track</dd></dl></section>
+   <section><h3>Mixer</h3><dl><dt>← →</dt><dd>Crossfader (Shift: jump)</dd><dt>\</dt><dd>Centre crossfader</dd><dt>Space</dt><dd>Play both together</dd><dt>Esc</dt><dd>Stop everything</dd><dt>↑ ↓</dt><dd>Browse crate</dd><dt>`</dt><dd>This map</dd><dt>Shift+`</dt><dd>Hide key badges</dd><dt>5</dt><dd>Beat FX on / off (Shift: next Color FX)</dd><dt>6</dt><dd>Next effect (Shift: next channel)</dd><dt>- / =</dt><dd>FX beats (Shift: zoom waveforms)</dd><dt>'</dt><dd>Quantize</dd></dl></section>
    <p>Sampler pads: 1–4 are drum loops that lock to the deck's beat (tap to start or stop, layer them over a track). 5–8 capture the current loop length from the track. Shift+pad clears.</p>
    <p>The game: get both decks to the same BPM, then hold the nudge keys until the beatmatch marker sits in the green centre. Keep it locked to build your streak.</p>
   </div></div>
@@ -323,10 +326,12 @@ function createEngine(ctx){
   fd.delayTime.value=.004;lfo.connect(lfoAmt).connect(fd.delayTime);input.connect(fd);fd.connect(ffb).connect(fd);fd.connect(fOut).connect(output);
   const gate=gain(0),gOsc=ctx.createOscillator(),gAmt=gain(0);gOsc.type='square';gOsc.connect(gAmt).connect(gate.gain);input.connect(gate).connect(output);
   const sw=eq('lowpass',2500,8),swOut=gain(0),sOsc=ctx.createOscillator(),sAmt=gain(0);sOsc.connect(sAmt).connect(sw.frequency);input.connect(sw).connect(swOut).connect(output);
+  const pm=gain(1),pl=ctx.createDelay(4),pr=ctx.createDelay(4),pfb=gain(.55),merge=ctx.createChannelMerger(2),ppOut=gain(0);
+  pm.channelCount=1;pm.channelCountMode='explicit';input.connect(pm).connect(pl);pl.connect(merge,0,0);pl.connect(pr);pr.connect(merge,0,1);pr.connect(pfb).connect(pl);merge.connect(ppOut).connect(output);
   lfo.start();gOsc.start();sOsc.start();
   return {input,set(type,beats,depth,bpm){
    const T=ctx.currentTime,z=(p,v)=>p.setTargetAtTime(v,T,.03),len=60/bpm*beats;
-   z(dry.gain,type>=4?0:1);
+   z(dry.gain,type===4||type===5?0:1);z(ppOut.gain,type===6?depth*1.2:0);z(pl.delayTime,Math.min(3.9,len));z(pr.delayTime,Math.min(3.9,len));
    z(dlOut.gain,type<2?depth:0);z(fb.gain,type===0?.6:type===1?.3:0);z(dl.delayTime,Math.min(3.9,len));
    z(rvOut.gain,type===2?depth*1.5:0);
    z(fOut.gain,type===3?.4+depth*.6:0);z(lfo.frequency,1/len);
@@ -352,6 +357,10 @@ function createEngine(ctx){
   }
  }
  registerProcessor('bs-pitch',BsPitch);`;
+ const space=ctx.createConvolver();{const n=Math.round(ctx.sampleRate*3.6),b=ctx.createBuffer(2,n,ctx.sampleRate);for(let c=0;c<2;c++){const x=b.getChannelData(c);for(let i=0;i<n;i++)x[i]=(Math.random()*2-1)*Math.exp(-4.2*i/n)}space.buffer=b}
+ space.connect(main);
+ const noise=ctx.createBufferSource();{const n=ctx.sampleRate*2,b=ctx.createBuffer(1,n,ctx.sampleRate),x=b.getChannelData(0);for(let i=0;i<n;i++)x[i]=Math.random()*2-1;noise.buffer=b;noise.loop=true;noise.start()}
+ const crushCurve=new Float32Array(4096);for(let i=0;i<4096;i++){const x=i/2047.5-1;crushCurve[i]=Math.round(x*7)/7}
  const fx=fxUnit(),kits=[0,1,2,3].map(k=>kit(ctx,k));
  class Deck {
   constructor(id){
@@ -359,9 +368,13 @@ function createEngine(ctx){
    this.trim=gain();this.low=eq('lowshelf',230);this.mid=eq('peaking',1150);this.hi=eq('highshelf',5200);
    this.hp=eq('highpass',18,-3);this.lp=eq('lowpass',Math.min(ctx.sampleRate*.48,22000),-3);this.m=meter();
    this.gain=gain(.8);this.pan=gain(Math.SQRT1_2);this.echo=ctx.createDelay(3);this.wet=gain(0);
-   this.trim.connect(this.low).connect(this.mid).connect(this.hi).connect(this.hp).connect(this.lp).connect(this.m);
+   this.trim.connect(this.low).connect(this.mid).connect(this.hi).connect(this.hp).connect(this.lp);
+   this.cdry=gain(1);this.cwet=gain(0);this.crush=ctx.createWaveShaper();this.crush.curve=crushCurve;this.lp.connect(this.cdry).connect(this.m);this.lp.connect(this.crush).connect(this.cwet).connect(this.m);
+   this.nf=eq('highpass',2000,1.2);this.ng=gain(0);noise.connect(this.nf).connect(this.ng).connect(this.m);
    this.lp.connect(this.echo);this.echo.connect(gain(.34)).connect(this.echo);this.echo.connect(this.wet).connect(this.m);
    this.dry=gain(1);this.send=gain(0);this.m.connect(this.gain).connect(this.pan);this.pan.connect(this.dry).connect(main);this.pan.connect(this.send).connect(fx.input);
+   this.ss=gain(0);this.sf=eq('highpass',20,.9);this.pan.connect(this.ss).connect(this.sf).connect(space);
+   this.ds=gain(0);this.dd=ctx.createDelay(2);this.dfb=gain(.62);this.df=eq('bandpass',1000,.9);this.pan.connect(this.ds).connect(this.dd);this.dd.connect(this.df).connect(this.dfb).connect(this.dd);this.df.connect(main);
    this.inp=gain(1);this.inp.connect(this.trim);this.keylock=false;this.shift=0;this.key=-1;
    this.sgain=gain(.8);this.sgain.connect(this.inp);this.samples=[...kits,null,null,null,null];this.voices=[];
    this.serial=0;this.load(null,'',120,0,false)
@@ -411,7 +424,7 @@ function createEngine(ctx){
   }
   get beat(){return 60/this.bpm}
   get actual(){return this.speed*this.bpm}
-  delay(){smooth(this.echo.delayTime,Math.min(2,30/this.actual));smooth(this.wet.gain,this.fx?.45:0)}
+  delay(){smooth(this.echo.delayTime,Math.min(2,30/this.actual));if(this.dd)smooth(this.dd.delayTime,Math.min(1.9,45/this.actual));smooth(this.wet.gain,this.fx?.45:0)}
   bound(t){
    const l=this.loop;
    if(l&&t>=l.end)return l.begin+mod(t-l.begin,l.end-l.begin);
@@ -505,7 +518,7 @@ function app(){
  const {decks,main,limit,peak,out,smooth,fade,clamp,fx,ready}=createEngine(ctx);
  const sides=[1,2],get=i=>decks[sides[i]],panels=[],strips=[];
  const fmt=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+String(Math.floor(t%60)).padStart(2,'0');
- const frac=n=>n<1?'1/'+Math.round(1/n):String(n);
+ const frac=n=>n===.75?'3/4':n<1?'1/'+Math.round(1/n):String(n);
  let quant=false;
  const snap=(d,t)=>d.offset+Math.round((t-d.offset)/d.beat)*d.beat,Q=(d,t)=>quant?Math.max(0,snap(d,t)):t;
  function jumpQ(d,t){if(!quant||!d.node)return t;let x=t+d.pos()-snap(d,d.pos());return x<0?x+d.beat:x}
@@ -543,8 +556,20 @@ function app(){
   box.ondragover=e=>{e.preventDefault();box.classList.add('over')};
   box.ondragleave=e=>{if(!box.contains(e.relatedTarget))box.classList.remove('over')};
   box.ondrop=e=>{e.preventDefault();box.classList.remove('over');load(a(),e.dataTransfer.files[0])};
-  s('.play').onclick=go(d=>d.node?d.pause():d.play());
-  s('.cue').onclick=go((d,e)=>{if(e.shiftKey){d.seek(0,false);d.cue=0}else if(d.node)d.seek(d.cue,false);else{d.cue=Q(d,d.pos());msg('Deck '+d.id+' cue set at '+fmt(d.cue))}});
+  s('.play').onclick=go(d=>{if(p.preview){p.keep=true;msg('Deck '+d.id+' playing on from cue.');return}d.node?d.pause():d.play()});
+  // CDJ cue: playing -> back to cue and stop. Paused -> set cue here, hold to preview, release to snap back. Play while holding keeps playing.
+  p.cueDown=shift=>{
+    const d=a();wake();if(!d.buf){input.click();return}
+    if(shift){d.seek(0,false);d.cue=0;render();return}
+    if(d.node&&!p.preview){d.seek(d.cue,false);render();return}
+    if(!d.node){
+      const t=d.pos();
+      if(Math.abs(t-d.cue)>.015){d.cue=Q(d,t);msg('Deck '+d.id+' cue set at '+fmt(d.cue)+'. Hold CUE to preview, press PLAY while holding to keep going.')}
+      p.preview=true;p.keep=false;d.play(d.cue);render()
+    }
+  };
+  p.cueUp=()=>{if(!p.preview)return;p.preview=false;if(p.keep){p.keep=false;render();return}a().seek(a().cue,false);render()};
+  {const c=s('.cue');c.onpointerdown=e=>{if(e.button)return;c.setPointerCapture(e.pointerId);p.cueDown(e.shiftKey)};c.onpointerup=c.onlostpointercapture=c.onpointercancel=()=>p.cueUp();c._down=()=>p.cueDown(false);c._up=p.cueUp;c.onkeydown=e=>{if((e.key==='Enter'||e.key===' ')&&!e.repeat){e.preventDefault();p.cueDown(e.shiftKey)}};c.onkeyup=e=>{if(e.key==='Enter'||e.key===' ')p.cueUp()}}
   s('.sync').onclick=go((d,e)=>{
     if(e.shiftKey)return keySync(d,get(1-i));
     const b=get(1-i);if(!b.buf)return msg('Load a track on the opposite side first.');
@@ -603,10 +628,22 @@ function app(){
    if(p.bend==null)p.bend=d.speed;d.rate(p.bend*(1+clamp(v*.015,-.25,.25)));clearTimeout(p.bt);p.bt=setTimeout(()=>{d.rate(p.bend);p.bend=null;render()},70)};
   p.jog.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();e.stopPropagation();a().seek(a().pos()+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?5:.1));render()}}
  }
+ const cfxTypes=['Filter','Space','Dub echo','Noise','Crush'];let cfx=0;
+ function colorFx(d){
+   const v=d.cv||0,a=Math.abs(v),ny=Math.min(ctx.sampleRate*.48,22000),up=v>=0;
+   const filt=k=>{smooth(d.hp.frequency,18*600**Math.max(0,v*k));smooth(d.lp.frequency,ny*.005**Math.max(0,-v*k))};
+   smooth(d.ss.gain,0);smooth(d.ds.gain,0);smooth(d.ng.gain,0);smooth(d.cwet.gain,0);smooth(d.cdry.gain,1);
+   if(cfx===0)filt(1);
+   else if(cfx===1){filt(0);smooth(d.ss.gain,a*1.5);d.sf.type=up?'highpass':'lowpass';smooth(d.sf.frequency,up?60*40**a:14000*.04**a)}
+   else if(cfx===2){filt(0);smooth(d.ds.gain,a*1.1);smooth(d.df.frequency,up?900*7**a:900*.18**a)}
+   else if(cfx===3){filt(.55);smooth(d.ng.gain,a*.09);d.nf.type=up?'highpass':'lowpass';smooth(d.nf.frequency,up?300*40**a:12000*.03**a)}
+   else{const w=Math.min(1,a*1.7);filt(.5);smooth(d.cwet.gain,w);smooth(d.cdry.gain,1-w*.92)}
+ }
+ function cfxApply(){decks.slice(1).forEach(colorFx);root.querySelectorAll('[data-cfx]').forEach(b=>b.classList.toggle('on',+b.dataset.cfx===cfx))}
  function strip(d){
   const box=document.createElement('div');box.className='band '+(d.side?'right':'left');
   const makeEq=n=>v=>smooth(n.gain,v*(v<0?30:9));
-  const list=[['Trim',v=>smooth(d.trim.gain,10**((v<0?18:9)*v/20))],['Hi',makeEq(d.hi)],['Mid',makeEq(d.mid)],['Low',makeEq(d.low)],['Filter',v=>{smooth(d.hp.frequency,18*600**Math.max(0,v));smooth(d.lp.frequency,Math.min(ctx.sampleRate*.48,22000)*.005**Math.max(0,-v))}]];
+  const list=[['Trim',v=>smooth(d.trim.gain,10**((v<0?18:9)*v/20))],['Hi',makeEq(d.hi)],['Mid',makeEq(d.mid)],['Low',makeEq(d.low)],['Color',v=>{d.cv=v;colorFx(d)}]];
   box.innerHTML=`<button class="ch" data-ch="${d.id}">${d.id}</button>${list.map(([k])=>`<div class="control"><button class="knob" aria-label="Deck ${d.id} ${k}"></button><span class="label">${k}</span></div>`).join('')}<button class="fx">Echo</button><div class="bar"><div class="rail"><input class="fader" value="86" type="range" aria-label="Channel ${d.id} level"></div><div class="vu"><i></i></div></div>`;
   $('.strips').appendChild(box);
   const s=q=>box.querySelector(q),bar=s('.vu i'),fx=s('.fx'),vol=s('.fader');
@@ -849,8 +886,10 @@ function app(){
    const press=q=>()=>$(q).dispatchEvent(new MouseEvent('click',{shiftKey:e.shiftKey,bubbles:true}));
    const holds={KeyZ:[0,-1],KeyX:[0,1],KeyM:[1,-1],Comma:[1,1]};
    if(holds[c]){e.preventDefault();if(e.repeat||held.has(c))return;wake();const r=nudge(...holds[c],e.shiftKey);if(r)held.set(c,r);return}
+   const cueKey={KeyS:0,KeyK:1}[c];
+   if(cueKey!=null){e.preventDefault();if(e.repeat||held.has(c))return;const pn=panels[cueKey];pn.cueDown(e.shiftKey);held.set(c,pn.cueUp);return}
    const act={
-     KeyA:press('.left .play'),KeyL:press('.right .play'),KeyS:press('.left .cue'),KeyK:press('.right .cue'),
+     KeyA:press('.left .play'),KeyL:press('.right .play'),
      KeyD:press('.left .sync'),KeyJ:press('.right .sync'),KeyF:press('.left .repeat'),KeyH:press('.right .repeat'),
      Space:press('.start'),
      KeyT:()=>{const d=get(0);d.mode=(d.mode+1)%modes.length;render();msg('Left pads: '+modes[d.mode])},
@@ -859,7 +898,7 @@ function app(){
      KeyG:()=>{const d=get(0);d.fx=!d.fx;d.delay();render()},Semicolon:()=>{const d=get(1);d.fx=!d.fx;d.delay();render()},
      BracketLeft:()=>{sides[0]=sides[0]===1?3:1;render();msg('Left side now deck '+sides[0])},
      BracketRight:()=>{sides[1]=sides[1]===2?4:2;render();msg('Right side now deck '+sides[1])},
-     Digit5:()=>{F.on=!F.on;fxApply()},
+     Digit5:()=>{if(e.shiftKey){cfx=(cfx+1)%cfxTypes.length;cfxApply();return msg('Color FX: '+cfxTypes[cfx])}F.on=!F.on;fxApply()},
      Digit6:()=>{if(e.shiftKey)F.ch=(F.ch+1)%5;else{F.type=(F.type+1)%fxTypes.length;F.bi=fxDefault[F.type]}fxApply();msg('Beat FX: '+fxTypes[F.type]+' on '+(F.ch?'channel '+F.ch:'master'))},
      Minus:()=>{if(e.shiftKey)zoom=Math.max(.25,zoom/1.4);else{F.bi=Math.max(0,F.bi-1);fxApply()}},
      Equal:()=>{if(e.shiftKey)zoom=Math.min(6,zoom*1.4);else{F.bi=Math.min(fxBeats.length-1,F.bi+1);fxApply()}},
@@ -898,9 +937,18 @@ function app(){
  const qz=$('.qz');qz.onclick=()=>{quant=!quant;qz.classList.toggle('on',quant);msg('Quantize '+(quant?'on: cues snap to the beat and jumps keep the groove.':'off.'))};
 
  // ---- Beat FX ----
- const fxTypes=['Echo','Delay','Reverb','Flanger','Trans','Filter'],fxBeats=[.125,.25,.5,.75,1,2,4,8,16],fxDefault=[4,3,6,8,1,7];
+ const fxTypes=['Echo','Delay','Reverb','Flanger','Trans','Filter','Ping pong','Brake'],fxBeats=[.125,.25,.5,.75,1,2,4,8,16],fxDefault=[4,3,6,8,1,7,3,5];
  const F={type:0,bi:4,ch:1,on:false,depth:.5,bpm:0};
+ function brake(){
+   const len=60/(F.bpm||120)*fxBeats[F.bi],T=ctx.currentTime;
+   const hit=decks.slice(1).filter(x=>x.node&&(!F.ch||F.ch===x.id));
+   if(!hit.length){F.on=false;msg('Brake needs a playing deck on the FX channel.');return}
+   hit.forEach(d=>{const p0=d.pos(),sp=d.speed,n=d.node;n.playbackRate.cancelScheduledValues(T);n.playbackRate.setValueAtTime(sp,T);n.playbackRate.linearRampToValueAtTime(.001,T+len);
+     setTimeout(()=>{if(d.node!==n)return;d.stop();d.t=d.bound(p0+sp*len/2);render()},len*1000)});
+   setTimeout(()=>{F.on=false;fxApply();render()},len*1000+30)
+ }
  function fxApply(){
+   if(F.on&&F.type===7&&!F.braking){F.braking=true;brake();setTimeout(()=>F.braking=false,50)}
    const d=F.ch?decks[F.ch]:get(0);F.bpm=d.buf?d.actual:120;
    fx.set(F.type,fxBeats[F.bi],F.depth,F.bpm);
    decks.slice(1).forEach(x=>{const r=F.on&&(!F.ch||F.ch===x.id);smooth(x.dry.gain,r?0:1);smooth(x.send.gain,r?1:0)});
@@ -982,6 +1030,7 @@ function app(){
  root.querySelectorAll('[data-ch]').forEach(el=>el.onclick=()=>{const d=decks[el.dataset.ch];sides[d.side]=d.id;render()});
  decks.slice(1).forEach(d=>d.change=render);
  for(let i=0;i<2;i++){decks[i+1].load(demo(ctx,i),i?'Kopje Sunrise':'Mbare After Dark',122,0,true);decks[i+1].key=18}
+ root.querySelectorAll('[data-cfx]').forEach(b=>b.onclick=()=>{cfx=+b.dataset.cfx;cfxApply();msg('Color FX: '+cfxTypes[cfx]+'. Turn the Color knob on any channel: left and right do different things.')});
  root.querySelectorAll('header button,header input,.console button,.console input,.fxunit button,.fxunit input').forEach((el,i)=>el.dataset.mid=i);
  fxApply();render();crate();window.addEventListener('resize',()=>panels.forEach(p=>draw(p,true)));
  let last=-100;
